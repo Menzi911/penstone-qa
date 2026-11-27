@@ -94,4 +94,5 @@ runs:
 
     - name: Link the report in the job summary
       shell: bash
-      run: echo "Allure report: ${{ steps.url.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+      run: |
+        echo "Allure report: ${{ steps.url.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"

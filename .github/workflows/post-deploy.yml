@@ -59,7 +59,8 @@ jobs:
 
       - name: Job summary
         if: always()
-        run: python3 .github/scripts/test_summary.py "Post-deploy smoke: $DEPLOY_URL" target/surefire-reports
+        run: |
+          python3 .github/scripts/test_summary.py "Post-deploy smoke: $DEPLOY_URL" target/surefire-reports
 
       - name: Upload results
         if: always()
