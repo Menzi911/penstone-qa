@@ -49,6 +49,15 @@ public class SmokeTest extends BaseTest {
     }
 
     @Test(groups = {Groups.SMOKE, Groups.REGRESSION})
+    @Description("The page fits the screen width: no sideways scrolling (checked at desktop and phone sizes)")
+    public void pageFitsTheViewportWidth() {
+        HomePage page = openHome().waitUntilSettled();
+        Number overflow = (Number) page.ui().js(
+                "return document.documentElement.scrollWidth - document.documentElement.clientWidth;");
+        assertThat(overflow.intValue()).as("horizontal overflow in px at %s", settings().viewport()).isLessThanOrEqualTo(0);
+    }
+
+    @Test(groups = {Groups.SMOKE, Groups.REGRESSION})
     @Description("Every main section of the page is present and visible")
     public void allMainSectionsVisible() {
         HomePage page = openHome();

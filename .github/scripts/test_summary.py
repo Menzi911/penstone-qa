@@ -18,14 +18,18 @@ def read(directory: Path):
     if not path.exists():
         return None
     root = ET.parse(path).getroot()
-    for cls in root.iter("class"):
-        cls_name = cls.get("name", "").rsplit(".", 1)[-1]
-        for m in cls.iter("test-method"):
-            if m.get("is-config") == "true":
-                continue
-            params = [p.findtext("value", "").strip() for p in m.iter("param")]
-            name = f"{cls_name}.{m.get('name')}" + (f"({', '.join(params)})" if params else "")
-            results.setdefault(name, []).append((m.get("status"), m.get("retried") == "true"))
+    tests = list(root.iter("test"))
+    for test in tests:
+        # The same method can run in several <test> blocks (e.g. Desktop and Mobile): keep them apart
+        block = f"[{test.get('name')}] " if len(tests) > 1 else ""
+        for cls in test.iter("class"):
+            cls_name = cls.get("name", "").rsplit(".", 1)[-1]
+            for m in cls.iter("test-method"):
+                if m.get("is-config") == "true":
+                    continue
+                params = [p.findtext("value", "").strip() for p in m.iter("param")]
+                name = f"{block}{cls_name}.{m.get('name')}" + (f"({', '.join(params)})" if params else "")
+                results.setdefault(name, []).append((m.get("status"), m.get("retried") == "true"))
     return results
 
 

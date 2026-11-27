@@ -81,7 +81,8 @@ public class TestListener implements ITestListener, IInvokedMethodListener, ISui
     }
 
     static String name(ITestResult result) {
-        String base = result.getTestClass().getRealClass().getSimpleName() + "." + result.getMethod().getMethodName();
+        String base = "[" + result.getTestContext().getName() + "] "
+                + result.getTestClass().getRealClass().getSimpleName() + "." + result.getMethod().getMethodName();
         Object[] params = result.getParameters();
         if (params == null || params.length == 0) {
             return base;

@@ -143,7 +143,8 @@ public final class DriverFactory {
             if (event.isBlocked() && url.contains(LIVE_CHAT_PATH)) {
                 session.recordBlocked(url);
                 String requestId = event.getRequest().getRequestId();
-                // Not on the BiDi event thread: a command sent from there waits for itself
+                // Sent from another thread so the BiDi event thread never blocks on a command's reply
+                // (ChromeDriver can hold the reply while another WebDriver command, e.g. a script, is running)
                 CompletableFuture.runAsync(() -> {
                     try {
                         network.failRequest(requestId);
