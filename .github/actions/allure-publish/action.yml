@@ -1,0 +1,97 @@
+name: Publish Allure report
+description: >
+  Builds an Allure HTML report with history from the previous run and publishes it to the gh-pages
+  branch under <report-path>/, replacing only that folder.
+
+inputs:
+  results:
+    description: Allure results directory
+    required: true
+  report-path:
+    description: Folder on gh-pages for this report, e.g. smoke or regression/chrome
+    required: true
+  report-title:
+    description: Title shown in the report
+    required: true
+  allure-version:
+    description: Allure commandline version (from Maven Central)
+    default: "2.46.2"
+  github-token:
+    description: Token with contents:write
+    required: true
+
+outputs:
+  url:
+    description: Public URL of the report
+    value: ${{ steps.url.outputs.url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check out gh-pages (for history)
+      uses: actions/checkout@v7
+      continue-on-error: true
+      with:
+        ref: gh-pages
+        path: .gh-pages
+
+    - name: Restore report history
+      shell: bash
+      run: |
+        mkdir -p "${{ inputs.results }}"
+        if [ -d ".gh-pages/${{ inputs.report-path }}/history" ]; then
+          cp -r ".gh-pages/${{ inputs.report-path }}/history" "${{ inputs.results }}/history"
+          echo "History restored"
+        else
+          echo "No history yet (first report at this path)"
+        fi
+
+    - name: Report URL
+      id: url
+      shell: bash
+      run: |
+        owner="${GITHUB_REPOSITORY%%/*}"
+        repo="${GITHUB_REPOSITORY#*/}"
+        echo "url=https://${owner,,}.github.io/${repo}/${{ inputs.report-path }}/" >> "$GITHUB_OUTPUT"
+
+    - name: Describe the run
+      shell: bash
+      run: |
+        cat > "${{ inputs.results }}/executor.json" <<EOF
+        {
+          "name": "GitHub Actions",
+          "type": "github",
+          "buildOrder": ${{ github.run_number }},
+          "buildName": "${{ github.workflow }} #${{ github.run_number }}",
+          "buildUrl": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+          "reportName": "${{ inputs.report-title }}",
+          "reportUrl": "${{ steps.url.outputs.url }}"
+        }
+        EOF
+
+    - name: Install Allure commandline
+      shell: bash
+      run: |
+        v="${{ inputs.allure-version }}"
+        curl -fsSL -o /tmp/allure.zip \
+          "https://repo1.maven.org/maven2/io/qameta/allure/allure-commandline/${v}/allure-commandline-${v}.zip"
+        unzip -q -o /tmp/allure.zip -d /tmp/allure
+        echo "/tmp/allure/allure-${v}/bin" >> "$GITHUB_PATH"
+
+    - name: Generate report
+      shell: bash
+      run: allure generate "${{ inputs.results }}" -o .allure-report --clean --name "${{ inputs.report-title }}"
+
+    - name: Publish to gh-pages
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ inputs.github-token }}
+        publish_branch: gh-pages
+        publish_dir: .allure-report
+        destination_dir: ${{ inputs.report-path }}
+        keep_files: false # only this report's folder is replaced; other folders stay
+        commit_message: "Allure report: ${{ inputs.report-path }} (${{ github.workflow }} #${{ github.run_number }})"
+
+    - name: Link the report in the job summary
+      shell: bash
+      run: echo "Allure report: ${{ steps.url.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"

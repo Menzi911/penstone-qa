@@ -1,0 +1,102 @@
+name: Post-deploy smoke
+
+# Verifies every production deploy of the site.
+#
+# - deployment_status: fires when Vercel's GitHub integration reports a deployment on THIS repository.
+#   Vercel reports to the site's own repository, so for a separate site repo use repository_dispatch.
+# - repository_dispatch (type "site-deployed"): sent by the site repository after a successful deploy,
+#   with the deployed URL in client_payload.url. See README, "Post-deploy checks".
+# - workflow_dispatch: run by hand against any URL.
+on:
+  deployment_status:
+  repository_dispatch:
+    types: [site-deployed]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Deployed URL to check
+        type: string
+        default: https://penstone-concept.vercel.app/
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke against the deployment
+    # deployment_status fires for every state; only check successful production deploys
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_URL: >-
+        ${{ github.event.deployment_status.environment_url
+            || github.event.deployment_status.target_url
+            || github.event.client_payload.url
+            || inputs.url
+            || 'https://penstone-concept.vercel.app/' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Check the URL
+        run: |
+          case "$DEPLOY_URL" in
+            https://*) echo "Testing $DEPLOY_URL" ;;
+            *) echo "::error::Not an https URL: $DEPLOY_URL"; exit 1 ;;
+          esac
+
+      - name: Smoke tests
+        run: ./mvnw -B -ntp clean test -Psmoke -Dbrowser=chrome -Dheadless=true -DbaseUrl="$DEPLOY_URL"
+
+      - name: Job summary
+        if: always()
+        run: python3 .github/scripts/test_summary.py "Post-deploy smoke: $DEPLOY_URL" target/surefire-reports
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: post-deploy-results
+          path: |
+            target/allure-results
+            target/surefire-reports
+            target/screenshots
+            target/logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    name: Publish Allure report
+    needs: smoke
+    if: always() && needs.smoke.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: post-deploy-results
+          path: results
+
+      - uses: ./.github/actions/allure-publish
+        with:
+          results: results/allure-results
+          report-path: post-deploy
+          report-title: Penstone post-deploy smoke
+          github-token: ${{ secrets.GITHUB_TOKEN }}

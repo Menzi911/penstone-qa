@@ -1,0 +1,110 @@
+name: Regression
+
+# Nightly, and on demand from the Actions tab.
+on:
+  schedule:
+    - cron: "0 1 * * *" # 01:00 UTC = 03:00 in South Africa
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Browser(s) to run
+        type: choice
+        options: [all, chrome, firefox, edge]
+        default: all
+      suite:
+        description: TestNG suite
+        type: choice
+        options: [regression, smoke]
+        default: regression
+      baseUrl:
+        description: Site to test
+        type: string
+        default: https://penstone-concept.vercel.app/
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BASE_URL: ${{ inputs.baseUrl || 'https://penstone-concept.vercel.app/' }}
+  SUITE: ${{ inputs.suite || 'regression' }}
+
+jobs:
+  test:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      # One browser at a time: each job already runs 3 threads, and this is a live production site.
+      max-parallel: 1
+      matrix:
+        browser: ${{ fromJSON((inputs.browser == '' || inputs.browser == 'all') && '["chrome","firefox","edge"]' || format('["{0}"]', inputs.browser)) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build
+        run: ./mvnw -B -ntp clean test-compile
+
+      - name: ${{ env.SUITE }} on ${{ matrix.browser }}
+        run: ./mvnw -B -ntp test -P"$SUITE" -Dbrowser=${{ matrix.browser }} -Dheadless=true -DbaseUrl="$BASE_URL"
+
+      - name: Job summary
+        if: always()
+        run: python3 .github/scripts/test_summary.py "${SUITE^} on ${{ matrix.browser }} against $BASE_URL" target/surefire-reports
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-${{ matrix.browser }}
+          path: |
+            target/allure-results
+            target/surefire-reports
+            target/screenshots
+            target/logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    name: Publish Allure reports
+    needs: test
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    strategy:
+      # Reports are published one after another so their gh-pages pushes don't collide
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON((inputs.browser == '' || inputs.browser == 'all') && '["chrome","firefox","edge"]' || format('["{0}"]', inputs.browser)) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        id: download
+        continue-on-error: true
+        with:
+          name: regression-${{ matrix.browser }}
+          path: results
+
+      - uses: ./.github/actions/allure-publish
+        if: steps.download.outcome == 'success'
+        with:
+          results: results/allure-results
+          report-path: ${{ env.SUITE }}/${{ matrix.browser }}
+          report-title: Penstone ${{ env.SUITE }} (${{ matrix.browser }})
+          github-token: ${{ secrets.GITHUB_TOKEN }}
