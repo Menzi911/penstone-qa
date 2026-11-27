@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Fast health check: CI on every push and after every site deploy. Browser from config / -Dbrowser. -->
+<suite name="Smoke" parallel="methods" thread-count="3" verbose="1">
+    <test name="Smoke (desktop)">
+        <groups>
+            <run>
+                <include name="smoke"/>
+                <exclude name="submits-data"/>
+                <exclude name="chat-live"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.penstone.qa.tests"/>
+        </packages>
+    </test>
+</suite>

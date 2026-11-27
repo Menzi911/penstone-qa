@@ -1,0 +1,113 @@
+{
+  "title": "Penstone: AI automation for South African business",
+  "heroHeadline": "You close at five. Your customers don’t.",
+  "heroNotifications": ["Booked", "Quote sent", "Reminder sent", "Replied on WhatsApp", "New booking"],
+  "nav": [
+    { "text": "A day at work", "target": "day" },
+    { "text": "Services", "target": "services" },
+    { "text": "How it works", "target": "how" },
+    { "text": "Team", "target": "team" },
+    { "text": "FAQ", "target": "faq" }
+  ],
+  "headerCta": { "text": "Book a free audit", "target": "contact" },
+  "businesses": [
+    {
+      "key": "plumber",
+      "label": "Plumber",
+      "moments": [
+        { "time": "07:10", "kind": "Your assistant", "heading": "A booking comes in before you’ve opened." },
+        { "time": "09:30", "kind": "Your website", "heading": "New customers look you up. There’s something good to find." },
+        { "time": "13:00", "kind": "Your assistant", "heading": "A quote goes out while you’re on a job." },
+        { "time": "18:00", "kind": "Automatic reminders", "heading": "Tomorrow’s customers get a reminder." },
+        { "time": "22:41", "kind": "Your assistant", "heading": "A new customer asks a question after hours." },
+        { "time": "02:00", "kind": "Your assistant", "heading": "A burst pipe at 2am gets a calm, clear answer." }
+      ]
+    },
+    {
+      "key": "salon",
+      "label": "Salon",
+      "moments": [
+        { "time": "07:10", "kind": "Your assistant", "heading": "Your first booking is in before you’ve opened." },
+        { "time": "09:30", "kind": "Your website", "heading": "Someone nearby searches for a salon. You’re easy to find." },
+        { "time": "13:00", "kind": "Your assistant", "heading": "A price question is answered while you’re with a client." },
+        { "time": "18:00", "kind": "Automatic reminders", "heading": "Tomorrow’s clients get a reminder." },
+        { "time": "22:41", "kind": "Your assistant", "heading": "A booking is moved after hours." },
+        { "time": "02:00", "kind": "Your assistant", "heading": "Someone books at 2am, when they finally remember." }
+      ]
+    },
+    {
+      "key": "security",
+      "label": "Security",
+      "moments": [
+        { "time": "07:10", "kind": "Your assistant", "heading": "A site visit is booked before the office opens." },
+        { "time": "09:30", "kind": "Your website", "heading": "People comparing security companies find clear answers about you." },
+        { "time": "13:00", "kind": "Your assistant", "heading": "A quote goes out while your team is out on site." },
+        { "time": "18:00", "kind": "Automatic reminders", "heading": "Tomorrow’s alarm services get a reminder." },
+        { "time": "22:41", "kind": "Your assistant", "heading": "A new customer asks about cameras after hours." },
+        { "time": "02:00", "kind": "Your assistant", "heading": "A 2am scare gets clear steps and the control room’s number." }
+      ]
+    }
+  ],
+  "serviceParts": [
+    { "id": "find", "indexText": "Easy to find, easy to trust", "heading": "Easy to find, easy to trust.", "bulletCount": 6 },
+    { "id": "answer", "indexText": "No enquiry left waiting", "heading": "No enquiry left waiting.", "bulletCount": 6 },
+    { "id": "care", "indexText": "Looked after, every month", "heading": "Looked after, every month.", "bulletCount": 6 }
+  ],
+  "serviceCatalogue": ["Messaging", "Leads", "Bookings", "Quotes and admin", "Reporting", "Websites"],
+  "steps": [
+    { "number": "01", "heading": "A free audit" },
+    { "number": "02", "heading": "One fixed price, in writing" },
+    { "number": "03", "heading": "We build it and test it" },
+    { "number": "04", "heading": "You go live" },
+    { "number": "05", "heading": "We look after it" }
+  ],
+  "team": ["Menzi Mkhithi", "Wazeer Isaacs"],
+  "faq": [
+    "How much does it cost?",
+    "Do I need both a website and an assistant?",
+    "Do I need to be good with technology?",
+    "Where does the assistant answer my customers?",
+    "What happens when it can’t answer something?",
+    "Is my customers’ information safe?",
+    "What happens after launch?"
+  ],
+  "contact": {
+    "needOptions": [
+      { "value": "website", "label": "Website" },
+      { "value": "assistant", "label": "Assistant" },
+      { "value": "both", "label": "Both" },
+      { "value": "unsure", "label": "Not sure yet" }
+    ],
+    "errors": {
+      "name": "Enter your name.",
+      "business": "Enter your business name.",
+      "phoneEmpty": "Enter your WhatsApp number.",
+      "phoneFormat": "Check the number. It should look like 082 000 0000.",
+      "need": "Choose what would help most."
+    },
+    "invalidPhones": [
+      "12345",
+      "082 000 000",
+      "082 000 00000",
+      "not a number",
+      "+44 20 7946 0958",
+      "27 82 000 000",
+      "082.000.0000"
+    ],
+    "validPhones": [
+      "082 000 0000",
+      "0820000000",
+      "082-000-0000",
+      "(082) 000 0000",
+      "+27 82 000 0000",
+      "27820000000"
+    ]
+  },
+  "whatsapp": { "number": "27639954919", "display": "063 995 4919" },
+  "chat": {
+    "panelLabel": "Penny, Penstone’s assistant",
+    "placeholder": "Ask Penny a question",
+    "maxLength": 1200,
+    "chipCount": 3
+  }
+}
