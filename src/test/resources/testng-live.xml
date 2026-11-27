@@ -1,0 +1,20 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Opt-in live tests. Run with:  ./mvnw test -Plive   (sets allowLive=true)
+  - submits-data: completes the contact form (window.open is captured, so WhatsApp never opens)
+  - chat-live:    sends one real message to Penny. This costs money per message.
+  One thread, no retries for these groups.
+-->
+<suite name="Live" parallel="none" verbose="1">
+    <test name="Live">
+        <groups>
+            <run>
+                <include name="submits-data"/>
+                <include name="chat-live"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.penstone.qa.tests"/>
+        </packages>
+    </test>
+</suite>

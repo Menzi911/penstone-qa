@@ -33,8 +33,29 @@ public final class Ui {
         element.sendKeys(text);
     }
 
+    /**
+     * Scrolls the element to the middle of the screen. Elements inside a fixed container (the header,
+     * Penny's launcher) are already on screen and are left alone: scrolling for them would only move the
+     * page underneath, and the site's header fades out when the page scrolls down.
+     */
     public void scrollToCenter(WebElement element) {
-        js("arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});", element);
+        js("""
+                const el = arguments[0];
+                for (let n = el; n && n !== document.body; n = n.parentElement) {
+                    if (getComputedStyle(n).position === 'fixed') return;
+                }
+                el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+                """, element);
+    }
+
+    /**
+     * Waits until the browser has rendered two more frames. The site reacts to scrolling in a
+     * requestAnimationFrame handler, so this is the explicit "it has seen the scroll" signal.
+     */
+    public void waitForFrames() {
+        ((JavascriptExecutor) driver).executeAsyncScript(
+                "const done = arguments[arguments.length - 1];"
+                        + "requestAnimationFrame(() => requestAnimationFrame(() => done(true)));");
     }
 
     public void scrollToTop() {

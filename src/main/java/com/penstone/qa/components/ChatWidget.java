@@ -161,7 +161,7 @@ public class ChatWidget extends BaseComponent {
     }
 
     public String focusedElementLabel() {
-        return String.valueOf(ui.js("const a = document.activeElement; return a ? (a.getDomAttribute('aria-label') || a.id || a.tagName) : '';"));
+        return String.valueOf(ui.js("const a = document.activeElement; return a ? (a.getAttribute('aria-label') || a.id || a.tagName) : '';"));
     }
 
     /** Presses Send with an empty box: the site's script refuses to send. Safe, no request is made. */

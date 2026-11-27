@@ -195,6 +195,21 @@ public class ContactForm extends BaseComponent {
         return find(PENNY_BUTTON);
     }
 
+    /**
+     * Replaces window.open with a recorder, so a submit that gets through validation can't open a
+     * WhatsApp tab. The URLs it would have opened are kept for {@link #openedUrls()}.
+     */
+    public ContactForm captureWindowOpen() {
+        ui.js("window.__opened = []; window.open = function (url) { window.__opened.push(String(url)); return null; };");
+        return this;
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<String> openedUrls() {
+        Object urls = ui.js("return window.__opened || [];");
+        return (List<String>) urls;
+    }
+
     /** All text-like inputs inside the form, visible or not (used to watch for a honeypot). */
     public List<WebElement> formTextInputs() {
         return form().findElements(By.cssSelector("input:not([type='radio']):not([type='checkbox']), textarea"));

@@ -19,8 +19,8 @@ public class Header extends BaseComponent {
     private static final By MENU_TOGGLE = By.cssSelector("button[data-menu-toggle]");
     private static final By MENU_LABEL = By.cssSelector("[data-menu-label]");
     private static final By MENU = By.cssSelector("#menu[data-menu]");
-    private static final By MENU_LINKS = By.cssSelector("#menu nav a");
-    private static final By MENU_CTA = By.cssSelector("#menu > a[href='#contact']");
+    private static final By MENU_LINKS = By.cssSelector("#menu nav li a");
+    private static final By MENU_CTA = By.cssSelector("#menu a[href='#contact']");
 
     public Header(WebDriver driver) {
         super(driver, By.cssSelector("header[data-nav]"));
@@ -54,6 +54,7 @@ public class Header extends BaseComponent {
     /** Uses the header links on wide screens and the menu on narrow ones, as a visitor would. */
     @Step("Go to '{linkText}' from the header")
     public void goTo(String linkText) {
+        reveal();
         if (usesMenu()) {
             openMenu();
             ui.click(menuLink(linkText));
@@ -64,16 +65,51 @@ public class Header extends BaseComponent {
 
     @Step("Click the header logo")
     public void clickLogo() {
+        reveal();
         ui.click(logo());
     }
 
+    /**
+     * The desktop CTA only shows once the hero's own CTA has scrolled away (and hides again at the form),
+     * so this scrolls to the Services section first. On phones the CTA is in the menu.
+     */
     @Step("Click the header CTA")
     public void clickCta() {
         if (usesMenu()) {
+            reveal();
             openMenu();
             ui.click(find(MENU_CTA));
         } else {
+            if (!isCtaShown()) {
+                ui.js("document.getElementById('services').scrollIntoView({block: 'start', behavior: 'instant'});");
+            }
+            reveal();
+            waits.until("header CTA to show", d -> isCtaShown());
             ui.click(cta());
+        }
+    }
+
+    /** The site's own state for the CTA (independent of the whole header fading out on scroll). */
+    public boolean isCtaShown() {
+        WebElement cta = cta();
+        String cls = cta.getDomAttribute("class");
+        return cls != null && cls.contains("is-shown") && !"-1".equals(cta.getDomAttribute("tabindex"));
+    }
+
+    /** The header fades out while scrolling down. */
+    public boolean isHidden() {
+        String cls = root().getDomAttribute("class");
+        return cls != null && cls.contains("is-hidden");
+    }
+
+    /** Brings a faded-out header back the way a visitor does: by scrolling up a little. */
+    public void reveal() {
+        waits.scrollSettled();
+        ui.waitForFrames(); // let the site's scroll handler catch up before reading its state
+        if (isHidden()) {
+            ui.js("window.scrollBy({top: -200, behavior: 'instant'});");
+            ui.waitForFrames();
+            waits.until("header to reappear", d -> !isHidden());
         }
     }
 
@@ -122,6 +158,10 @@ public class Header extends BaseComponent {
             ui.click(menuToggle());
             waits.attributeIs(menuToggle(), "aria-expanded", "false");
         }
+    }
+
+    public WebElement menuCta() {
+        return driver.findElement(MENU_CTA);
     }
 
     public WebElement menuLink(String text) {

@@ -23,6 +23,14 @@ public abstract class BaseComponent {
         this.ui = new Ui(driver, waits);
     }
 
+    public Waits waits() {
+        return waits;
+    }
+
+    public Ui ui() {
+        return ui;
+    }
+
     public By rootLocator() {
         return rootLocator;
     }

@@ -1,6 +1,7 @@
 package com.penstone.qa.driver;
 
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 import com.penstone.qa.config.Config;
 import com.penstone.qa.config.Viewport;
@@ -137,9 +138,19 @@ public final class DriverFactory {
         Network network = new Network(session.driver());
         session.attachNetwork(network);
         network.onBeforeRequestSent(event -> {
-            if (event.isBlocked() && event.getRequest().getUrl().contains(LIVE_CHAT_PATH)) {
-                session.recordBlocked(event.getRequest().getUrl());
-                network.failRequest(event.getRequest().getRequestId());
+            String url = event.getRequest().getUrl();
+            LOG.debug("BiDi beforeRequestSent blocked={} {}", event.isBlocked(), url);
+            if (event.isBlocked() && url.contains(LIVE_CHAT_PATH)) {
+                session.recordBlocked(url);
+                String requestId = event.getRequest().getRequestId();
+                // Not on the BiDi event thread: a command sent from there waits for itself
+                CompletableFuture.runAsync(() -> {
+                    try {
+                        network.failRequest(requestId);
+                    } catch (RuntimeException e) {
+                        LOG.warn("Could not fail blocked request {}: {}", url, e.getMessage());
+                    }
+                });
             }
         });
         network.addIntercept(new AddInterceptParameters(InterceptPhase.BEFORE_REQUEST_SENT)

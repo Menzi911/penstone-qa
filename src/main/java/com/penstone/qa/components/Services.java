@@ -45,6 +45,12 @@ public class Services extends BaseComponent {
         return driver.findElement(By.id(targetId));
     }
 
+    /** Text of the index link marked aria-current="true" (the part in view), or null. */
+    public String currentIndexLink() {
+        return findAll(INDEX_LINKS).stream().filter(a -> isTrue(a, "aria-current"))
+                .map(BaseComponent::text).findFirst().orElse(null);
+    }
+
     public List<Part> parts() {
         return findAll(PARTS).stream().map(Services::toPart).toList();
     }
