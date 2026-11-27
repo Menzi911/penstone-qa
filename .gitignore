@@ -1,0 +1,25 @@
+# Maven build output, reports and screenshots
+target/
+allure-results/
+allure-report/
+logs/
+
+# Maven wrapper download cache
+.mvn/wrapper/maven-wrapper.jar
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
