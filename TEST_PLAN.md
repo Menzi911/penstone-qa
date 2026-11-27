@@ -56,20 +56,23 @@ On Chrome and Edge the framework also blocks `*/api/penny*` at the network layer
 
 ## 4. Coverage map
 
-| # | Brief area | Test class | Tests | Groups |
-| --- | --- | --- | --- | --- |
-| 1 | Smoke | `SmokeTest` | page loads with HTTP 200 content, title, no SEVERE console errors / JS exceptions, every main section visible | smoke |
-| 2 | Navigation | `NavigationTest` | each header link scrolls its section into view (DataProvider); skip link; header logo and footer logo return to top; every `#contact` CTA lands on the form | regression |
-| 3 | Services | `ServicesTest` | 3 parts with heading + 6 bullets; index links jump to each part; 6 catalogue rows with heading, summary and bullets, each expands and collapses | regression |
-| 4 | Industries → A day at work | `DayAtWorkTest` | default is Plumber; each business (DataProvider) updates `aria-pressed`, visible moments, time-jump labels; a time jump moves the clock and marks the step current | regression |
-| 5 | Client results → Team, Hero, How it works | `HeroTest`, `HowItWorksTest`, `TeamTest` | hero headline and CTAs, notification stack; 5 steps numbered 01-05 with heading and text; 2 team members with name and role | regression |
-| 6 | ROI calculator | n/a | not on site | |
-| 7 | Pricing | n/a | not on site | |
-| 8 | FAQ | `FaqTest` | 7 questions match test data; each expands with non-empty answer and collapses | regression |
-| 9 | Contact form | `ContactFormTest` | empty submit shows all four errors and sets `aria-invalid`; each required field alone; invalid phones (DataProvider); valid phones accepted; errors clear on input; radio options; optional field accepts input; focus moves to first invalid field. `validSubmitShowsThanks` in `submits-data` | regression, submits-data |
-| 10 | Chat widget | `ChatWidgetTest` | each of 4 entry points opens the panel, sets `aria-expanded`, and closes it (close button, same opener, Escape); input, placeholder, maxlength, send button present; empty send adds nothing. `liveMessageGetsReply` in `chat-live` | regression, chat-live |
-| 11 | Links | `LinksTest` | every WhatsApp link targets `wa.me/27639954919` with `target=_blank` and `rel=noopener`; displayed number matches; every in-page `#anchor` has a target; HTTP check of every link, image, script and stylesheet | regression |
-| 12 | Responsive | `testng-regression.xml` mobile block (390x844) | `SmokeTest` + `NavigationTest` + `MobileMenuTest` (toggle, label, links navigate and close the menu, Escape closes) | smoke, regression, mobile |
-| 13 | Cross-browser | `testng-cross-browser.xml` | `SmokeTest` on Chrome, Firefox and Edge in parallel | smoke |
+Counts are tests per run (a DataProvider row counts as one test). The regression suite runs 110 tests:
+84 at desktop size and 26 again at 390x844.
+
+| # | Brief area | Test class | Tests | What is checked | Groups |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Smoke | `SmokeTest` | 4 | page answers HTTP 200; title and headline; no SEVERE console messages or uncaught JS exceptions while the page loads and every section is scrolled through; every main section visible; no sideways scrolling | smoke |
+| 2 | Navigation | `NavigationTest` | 13 | header links match the site; each header link scrolls its section into place with its heading clear of the fixed header (DataProvider); header and footer logos return to the top; header CTA lands on the form; header CTA only shows between the hero and the form; every visible `#contact` link lands on the form; hero "See a day at work first"; skip link | regression |
+| 3 | Services | `ServicesTest` | 7 | 3 parts with heading, 6 bullets and a note; parts visible; index link jumps to each part and marks it current (DataProvider); 6 catalogue rows with name, summary and bullets; each row expands and collapses | regression |
+| 4 | Industries → A day at work | `DayAtWorkTest` | 6 | three businesses, Plumber first; each business (DataProvider) updates `aria-pressed`, the six moments, `aria-hidden` on the others, time-jump labels; a phone screen per moment; time jumps move the clock and mark the step current | regression |
+| 5 | Client results → Hero, How it works, Team | `HeroTest`, `HowItWorksTest`, `TeamTest` | 5 | hero headline, CTAs and notification stack; steps 01-05 with heading and text, CTA; both team members with a role | regression |
+| 6 | ROI calculator | n/a | | not on the site | |
+| 7 | Pricing | n/a | | not on the site | |
+| 8 | FAQ | `FaqTest` | 8 | the 7 questions match test data, all closed at first; each opens to a non-empty answer and closes (DataProvider) | regression |
+| 9 | Contact form | `ContactFormTest` | 25 (+1 live) | empty submit: all four errors, `aria-invalid`, focus on the first invalid field, no thank-you panel; each required field enforced on its own (DataProvider); labels, `required`, `aria-describedby`; 7 invalid phone formats rejected and 6 valid ones accepted (DataProviders); spaces-only name rejected; errors clear when corrected; radio options and exclusivity; optional field; required fields accept input; no hidden inputs (honeypot watch). `validSubmitShowsThanksAndPrefilledWhatsApp` is in `submits-data` | regression, submits-data |
+| 10 | Chat widget | `ChatWidgetTest` | 12 (+1 live) | each of 4 entry points opens the panel, sets `aria-expanded` on all openers, focuses Close, and the close button returns focus to the opener (DataProvider); each opener toggles the panel shut; Escape closes; dialog role, label, greeting, 3 suggestions, input placeholder and maxlength, Send button; typing works and an empty Send adds nothing; the live-chat guard blocks `/api/penny`. `liveMessageGetsAReply` is in `chat-live` | regression, chat-live |
+| 11 | Links | `LinksTest` | 4 | every WhatsApp link targets `wa.me/27639954919` with `target=_blank` and `rel=noopener`; the printed number matches; every in-page `#anchor` has a target; no broken link, image, script, stylesheet or icon (HTTP < 400, images decoded) | regression |
+| 12 | Responsive | `testng-regression.xml` "Mobile 390x844" block | 26 | `SmokeTest` + `NavigationTest` + `MobileMenuTest` (9: menu button replaces links, menu shows all links and the CTA, each link navigates and closes the menu, Escape and the button close it) | smoke, regression, mobile |
+| 13 | Cross-browser | `testng-cross-browser.xml` | 3 x 3 | `SmokeTest` on Chrome, Firefox and Edge in parallel | smoke |
 
 Expected content lives in `src/test/resources/testdata/site-content.json`, not in the tests.
