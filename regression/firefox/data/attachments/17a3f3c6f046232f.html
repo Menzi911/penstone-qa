@@ -1,0 +1,161 @@
+<html lang="en-ZA"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penstone | Opening Wednesday 2 December</title>
+  <meta name="description" content="Penny, Penstone's AI assistant, and the new Penstone website open on Wednesday 2 December 2026 at 18:00.">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" href="assets/penstone-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=44">
+  <link rel="stylesheet" href="css/cover.css?v=4">
+</head>
+<!--
+  The countdown cover. Before launch, middleware.js shows this page on penstone.co.za (every address
+  on the domain). At the launch time the full site appears by itself, and this page reloads into it.
+  The launch time lives in TWO places, keep them the same: middleware.js (LAUNCH) and the
+  <time datetime> below. data-cover marks this page so the script can tell it from the real site.
+-->
+<body class="cover-page" data-cover="">
+  <header class="cover__head">
+    <span class="brand" aria-label="Penstone">
+      <svg class="brand__mark" viewBox="52.4 28.5 46 104.75" aria-hidden="true">
+        <defs>
+          <linearGradient id="pm-cover" gradientUnits="userSpaceOnUse" x1="0" y1="30.5" x2="0" y2="81">
+            <stop offset="0" stop-color="#5cbbe6"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M75.4 30.5 L94.9 81 Q86.8 76 75.4 71.5 Q64 76 55.9 81 Z" fill="url(#pm-cover)"></path>
+        <rect x="74" y="44.5" width="2.8" height="21.3" rx="1.4" fill="#061a3c"></rect>
+        <circle cx="75.4" cy="110.3" r="19.9" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+        <circle cx="75.4" cy="110.3" r="12.1" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+        <circle cx="75.4" cy="110.3" r="4.3" fill="#a0a6b5"></circle>
+      </svg>
+      <span class="brand__word">Penstone</span>
+    </span>
+  </header>
+
+  <main class="cover">
+    <!-- Penny's drawing (assets/penny/penny-mascot.svg) placed inline so her head, eye and chest light
+         can move (the pm- classes animate in styles.css). Ids prefixed c- so they don't clash. -->
+    <div class="cover__penny is-beat" role="img" aria-label="Penny, Penstone's AI assistant" data-cover-penny="">
+    <svg viewBox="0 -10 200 260" focusable="false" aria-hidden="true">
+      <defs><linearGradient id="c-pa" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="48.4"><stop offset="0" stop-color="#7fd0f2"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop></linearGradient>
+      <linearGradient id="c-headFill" gradientUnits="userSpaceOnUse" x1="60" y1="58" x2="130" y2="168"><stop offset="0" stop-color="#33405f"></stop><stop offset="0.55" stop-color="#1f2943"></stop><stop offset="1" stop-color="#141a2c"></stop></linearGradient>
+      <linearGradient id="c-bodyFill" gradientUnits="userSpaceOnUse" x1="60" y1="184" x2="120" y2="330"><stop offset="0" stop-color="#2d3957"></stop><stop offset="0.5" stop-color="#1b2339"></stop><stop offset="1" stop-color="#10162a"></stop></linearGradient>
+      <linearGradient id="c-rim" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="170"><stop offset="0" stop-color="#e4e8ef"></stop><stop offset="0.5" stop-color="#b3b9c7"></stop><stop offset="1" stop-color="#7c8396"></stop></linearGradient>
+      <linearGradient id="c-rimBody" gradientUnits="userSpaceOnUse" x1="0" y1="182" x2="0" y2="300"><stop offset="0" stop-color="#d7dce5"></stop><stop offset="1" stop-color="#6f7689"></stop></linearGradient>
+      <linearGradient id="c-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d94a6"></stop><stop offset="0.5" stop-color="#dde1e8"></stop><stop offset="1" stop-color="#959cae"></stop></linearGradient>
+      <radialGradient id="c-visor" cx="100" cy="102" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5cbbe6" stop-opacity="0.24"></stop><stop offset="1" stop-color="#5cbbe6" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="c-chest" cx="100" cy="216" r="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bfe9ff"></stop><stop offset="0.5" stop-color="#4aa3dc"></stop><stop offset="1" stop-color="#2a6cb2"></stop></radialGradient>
+      <radialGradient id="c-disc" cx="100" cy="70" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d2744"></stop><stop offset="1" stop-color="#0c111f"></stop></radialGradient>
+      <filter id="c-soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+      <filter id="c-soft3" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+      <filter id="c-soft1" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.4"></feGaussianBlur></filter>
+      </defs>
+      <rect x="84" y="160" width="32" height="30" rx="6" fill="url(#c-metal)"></rect>
+      <path d="M36 254 L36 210 Q36 184 62 184 L138 184 Q164 184 164 210 L164 254" fill="url(#c-bodyFill)" stroke="url(#c-rimBody)" stroke-width="4" stroke-linejoin="round"></path>
+      <path d="M48 214 Q50 196 68 194 L118 194" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="5" stroke-linecap="round" filter="url(#c-soft1)"></path>
+      <g class="pm-light">
+      <circle cx="100" cy="216" r="16" fill="#5cbbe6" opacity="0.30" filter="url(#c-soft3)"></circle>
+      <circle cx="100" cy="216" r="7" fill="url(#c-chest)"></circle>
+      </g>
+      <ellipse cx="100" cy="186" rx="50" ry="7" fill="#070b14" opacity="0.45" filter="url(#c-soft3)"></ellipse>
+      <g class="pm-head">
+      <line x1="100" y1="40" x2="100" y2="60" stroke="#b9bfcc" stroke-width="5" stroke-linecap="round"></line>
+      <path d="M100 8 L115.6 48.4 Q109.12 44.4 100 40.8 Q90.88 44.4 84.4 48.4 Z" fill="url(#c-pa)"></path>
+      <path d="M100 8 L104.5 19.6 L100 18 Z" fill="#ffffff" opacity="0.35"></path>
+      <rect x="98.88" y="19.2" width="2.24" height="17.04" rx="1.12" fill="#061a3c"></rect>
+      <rect x="22" y="96" width="16" height="32" rx="7" fill="url(#c-metal)"></rect>
+      <rect x="162" y="96" width="16" height="32" rx="7" fill="url(#c-metal)"></rect>
+      <rect x="36" y="58" width="128" height="110" rx="36" fill="url(#c-headFill)" stroke="url(#c-rim)" stroke-width="4"></rect>
+      <path d="M58 72 Q70 62 96 62" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round" filter="url(#c-soft1)"></path>
+      <circle cx="100" cy="102" r="46" fill="url(#c-visor)"></circle>
+      <g class="pm-eye">
+      <circle cx="100" cy="102" r="30" fill="none" stroke="#5cbbe6" stroke-width="3.2" opacity="0.5" filter="url(#c-soft1)"></circle>
+      <circle cx="100" cy="102" r="30" fill="none" stroke="#dfe3ea" stroke-width="3.2"></circle>
+      <circle cx="100" cy="102" r="18.2" fill="none" stroke="#dfe3ea" stroke-width="3.2"></circle>
+      <circle cx="100" cy="102" r="6.5" fill="#eef1f5"></circle>
+      <circle cx="97.6" cy="99.6" r="1.8" fill="#ffffff" opacity="0.9"></circle>
+      </g>
+      <path d="M88 146 Q100 155 112 146" fill="none" stroke="#c9ced8" stroke-width="4.5" stroke-linecap="round"></path>
+      </g>
+    </svg>
+    </div>
+
+    <h1 class="cover__title">Every message answered. Even&nbsp;when you&nbsp;can’t.</h1>
+    <p class="cover__lede" data-cover-lede="">Penny, our AI assistant, and the new Penstone website open on
+      <time data-launch="" datetime="2026-12-02T18:00:00+02:00">Wednesday 2&nbsp;December at 18:00</time>.</p>
+
+    <!-- The clock is for the eye; screen readers get the date in the line above instead of a number
+         changing every second. -->
+    <div class="cover__clock" data-clock="" aria-hidden="true">
+      <div class="cover__unit"><span class="cover__num" data-unit="d"><span class="cover__digit is-writing" style="animation-delay: 0.45s;">0</span><span class="cover__digit is-writing" style="animation-delay: 0.53s;">2</span></span><span class="cover__label" data-label="d">days</span></div>
+      <div class="cover__unit"><span class="cover__num" data-unit="h"><span class="cover__digit is-writing" style="animation-delay: 0.45s;">0</span><span class="cover__digit is-writing" style="animation-delay: 0.53s;">6</span></span><span class="cover__label">hours</span></div>
+      <div class="cover__unit"><span class="cover__num" data-unit="m"><span class="cover__digit is-writing" style="animation-delay: 0.45s;">1</span><span class="cover__digit is-writing" style="">2</span></span><span class="cover__label">minutes</span></div>
+      <div class="cover__unit"><span class="cover__num" data-unit="s"><span class="cover__digit is-writing" style="">5</span><span class="cover__digit is-writing" style="">4</span></span><span class="cover__label">seconds</span></div>
+    </div>
+
+    <!-- Remind me: puts the opening in the visitor's own calendar. Nothing is collected or sent to us.
+         Apple uses assets/penstone-opening.ics (alert at 18:00); Google opens its own "new event" page.
+         Without the script both choices simply show; with it they sit behind the button. -->
+    <div class="remind" data-remind="">
+      <button type="button" class="remind__toggle" aria-expanded="false" aria-controls="remind-options" data-remind-toggle="">
+        <svg class="remind__icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5"></rect><path d="M3 8.5h14M7 2.5v3.5M13 2.5v3.5"></path></svg>
+        Remind me
+      </button>
+      <ul class="remind__options" id="remind-options" data-remind-options="" hidden="">
+        <li><a class="remind__opt" href="assets/penstone-opening.ics">Apple Calendar <span class="remind__hint">iPhone, iPad, Mac</span></a></li>
+        <li><a class="remind__opt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Penstone%20opens&amp;dates=20261202T160000Z%2F20261202T163000Z&amp;ctz=Africa%2FJohannesburg&amp;details=Penny%2C%20Penstone%E2%80%99s%20AI%20assistant%2C%20and%20the%20new%20Penstone%20website%20are%20open.%20Come%20and%20say%20hi%3A%20https%3A%2F%2Fpenstone.co.za&amp;location=https%3A%2F%2Fpenstone.co.za" target="_blank" rel="noopener">Google Calendar <span class="remind__hint">opens in a new tab</span></a></li>
+      </ul>
+    </div>
+
+    <p class="cover__status" role="status" data-cover-status=""></p>
+
+    <!-- Penny at work: example chats from different kinds of business, one at a time. Examples only,
+         never real clients. Every reply sticks to what Penny really does (book, move bookings,
+         reminders, emergency contact details at night, passing harder questions to the owner). -->
+    <section class="work" aria-labelledby="work-title">
+      <h2 class="work__title" id="work-title">Penny at work</h2>
+      <p class="sr-only">Examples of what Penny does: books appointments, moves bookings and sends reminders,
+        shares emergency contact details at night, and passes bigger questions to the owner.</p>
+      <div class="work__card" data-work="">
+        <div class="work__stage" aria-hidden="true">
+        <div class="work__scene is-active" data-scene="">
+          <p class="work__when">A hair salon, Thursday 21:40</p>
+          <p class="work__msg work__msg--them">Hi! Can I book a cut for Saturday morning?</p>
+          <p class="work__msg work__msg--penny"><span class="work__dots"><i></i><i></i><i></i></span><span class="work__text">Hi! Saturday has 09:00 or 10:30 open. Which one suits you?</span></p>
+        </div>
+        <div class="work__scene" data-scene="">
+          <p class="work__when">A plumber, Sunday 02:14</p>
+          <p class="work__msg work__msg--them">A pipe burst under my sink, there’s water everywhere!</p>
+          <p class="work__msg work__msg--penny"><span class="work__dots"><i></i><i></i><i></i></span><span class="work__text">Turn off the main tap at your water meter first. Our 24-hour emergency number is on the card I’m sending now.</span></p>
+        </div>
+        <div class="work__scene" data-scene="">
+          <p class="work__when">A nail studio, Monday 06:55</p>
+          <p class="work__msg work__msg--them">Can I move my nails from today to Friday?</p>
+          <p class="work__msg work__msg--penny"><span class="work__dots"><i></i><i></i><i></i></span><span class="work__text">Done! You’re booked for Friday at 15:00. I’ll send you a reminder the day before.</span></p>
+        </div>
+        <div class="work__scene" data-scene="">
+          <p class="work__when">A hair salon, Sunday 13:05</p>
+          <p class="work__msg work__msg--them">Do you do wedding hair for a group of eight?</p>
+          <p class="work__msg work__msg--penny"><span class="work__dots"><i></i><i></i><i></i></span><span class="work__text">We do! For a group, the owner puts the quote together. I’ve passed your message on, and you’ll hear back right here.</span></p>
+        </div>
+        </div>
+        <button type="button" class="work__pause" data-work-pause="" aria-label="Pause the examples" hidden="">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"></rect><rect x="9.4" y="3" width="2.6" height="10" rx="1"></rect></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cover__foot">
+    <p class="cover__slogan">Written to last.</p>
+    <p class="cover__line">AI automation for South African business.</p>
+  </footer>
+
+  <script src="js/cover.js?v=2" defer=""></script>
+
+
+</body></html>
