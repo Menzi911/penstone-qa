@@ -1,1 +1,1 @@
-{"name":"Penstone regression (chrome)","stats":{"failed":8,"broken":100,"skipped":0,"passed":2,"unknown":0,"total":110},"status":"failed","duration":842833,"createdAt":1796145308258,"plugin":"Allure2","meta":{"reportId":"f395976b-989d-4251-894f-b26b5ac04fe9","singleFile":false}}
+{"name":"Penstone regression (chrome)","stats":{"failed":13,"broken":0,"skipped":1,"passed":96,"unknown":0,"total":110},"status":"failed","duration":141816,"createdAt":1796250419183,"plugin":"Allure2","meta":{"reportId":"b5d0fc7b-12b3-4629-ab4d-0c3ad8d6870a","singleFile":false}}
