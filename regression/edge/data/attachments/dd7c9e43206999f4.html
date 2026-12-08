@@ -1,0 +1,1278 @@
+<html lang="en-ZA" class="js is-loaded"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penstone: AI automation for South African business</title>
+  <meta name="description" content="Websites and AI assistants for South African businesses. Your assistant answers, books and follows up on WhatsApp while you’re closed.">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" href="assets/penstone-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Search: penstone.co.za is the one official address (the vercel.app copies are noindex) -->
+  <link rel="canonical" href="https://penstone.co.za/">
+  <!-- Share preview (WhatsApp, Facebook, LinkedIn, X). Image is 1200x630; change ?v= when it changes. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Penstone">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:url" content="https://penstone.co.za/">
+  <meta property="og:title" content="Penstone: AI automation for South African business">
+  <meta property="og:description" content="Websites and AI assistants for South African businesses. Your assistant answers, books and follows up on WhatsApp while you’re closed.">
+  <meta property="og:image" content="https://penstone.co.za/assets/share/penstone-share.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Penstone. You close at five. Your customers don’t. With Penny, Penstone’s AI assistant.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Who we are, in Google's format. No street address and no phone on purpose:
+       Penstone has no public address yet, and the number is WhatsApp only, never calls. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://penstone.co.za/#website",
+        "url": "https://penstone.co.za/",
+        "name": "Penstone",
+        "inLanguage": "en-ZA",
+        "publisher": { "@id": "https://penstone.co.za/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://penstone.co.za/#org",
+        "name": "Penstone",
+        "url": "https://penstone.co.za/",
+        "logo": "https://penstone.co.za/assets/share/penstone-logo.png",
+        "image": "https://penstone.co.za/assets/share/penstone-share.png?v=1",
+        "slogan": "Written to last.",
+        "description": "Penstone builds websites and AI assistants for South African businesses. The assistant answers, books and follows up on WhatsApp while the business is closed.",
+        "email": "hello@penstone.co.za",
+        "address": { "@type": "PostalAddress", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+        "areaServed": { "@type": "Country", "name": "South Africa" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "hello@penstone.co.za",
+          "url": "https://wa.me/27639954919",
+          "availableLanguage": "English"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=54">
+  <script>
+    // Hide the hero lines until the fonts are ready (max 1s), so the first reveal never jumps.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var done = function () { root.classList.add('is-loaded'); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(done);
+      setTimeout(done, 1000);
+    })();
+  </script>
+  <script src="js/main.js?v=26" defer=""></script>
+  <script src="js/demos.js?v=1" defer=""></script>
+  <!-- Penny's live chat: sends messages to /api/penny (the key stays on the server) -->
+  <script src="js/penny.js?v=6" defer=""></script>
+  <!-- Vercel Web Analytics: counts visits anonymously, no cookies (see privacy.html) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer="" src="/_vercel/insights/script.js"></script>
+</head>
+<body style="background-color: rgb(247, 246, 242);">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav cta-armed" data-nav="">
+    <div class="nav__inner">
+      <!-- One frosted pill: logo and name, then the section links (on phones: the menu button) -->
+      <div class="nav__bar">
+      <a class="brand" href="#top" aria-label="Penstone, back to top">
+        <svg class="brand__mark" viewBox="52.4 28.5 46 104.75" aria-hidden="true">
+          <defs>
+            <linearGradient id="pm-nav" gradientUnits="userSpaceOnUse" x1="0" y1="30.5" x2="0" y2="81">
+              <stop offset="0" stop-color="#5cbbe6"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M75.4 30.5 L94.9 81 Q86.8 76 75.4 71.5 Q64 76 55.9 81 Z" fill="url(#pm-nav)"></path>
+          <rect x="74" y="44.5" width="2.8" height="21.3" rx="1.4" fill="#061a3c"></rect>
+          <circle cx="75.4" cy="110.3" r="19.9" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+          <circle cx="75.4" cy="110.3" r="12.1" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+          <circle cx="75.4" cy="110.3" r="4.3" fill="#a0a6b5"></circle>
+        </svg>
+        <span class="brand__word">Penstone</span>
+      </a>
+
+      <span class="nav__divider" aria-hidden="true"></span>
+      <!-- The section you're reading is highlighted -->
+      <nav class="nav__links" aria-label="Main" data-nav-links="">
+        <a href="#day">A day at work</a>
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle="">
+        <span class="sr-only" data-menu-label="">Open menu</span>
+        <span class="nav__bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      </div>
+
+      <div class="nav__end">
+        <!-- Shows once the hero's own button has scrolled away; hides again at the form -->
+        <a class="btn btn--primary btn--small nav__cta" href="#contact" data-nav-cta="" tabindex="-1">Book a free audit</a>
+      </div>
+    </div>
+
+    <div class="menu" id="menu" data-menu="" inert="">
+      <nav aria-label="Menu">
+        <ul class="menu__list">
+          <li style="--d:0"><a href="#day">A day at work</a></li>
+          <li style="--d:1"><a href="#services">Services</a></li>
+          <li style="--d:2"><a href="#how">How it works</a></li>
+          <li style="--d:3"><a href="#about">About</a></li>
+          <li style="--d:4"><a href="#team">Team</a></li>
+          <li style="--d:5"><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn--primary menu__cta" href="#contact">Book a free audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero hero--orbit" id="top">
+      <div class="hero__copy">
+        <h1 class="hero__title">
+          <span class="hero__line" style="--d:0">You close at five.</span>
+          <span class="hero__line" style="--d:1">Your customers don’t.</span>
+        </h1>
+        <p class="hero__lede hero__line" style="--d:2">
+          A website that brings customers in, and an assistant that looks after them while you’re closed.
+        </p>
+      </div>
+      <div class="orbit">
+        <!-- Penny asks: her speech bubble holds the hero's two links (shown straight away; only her line types in).
+             Keeps the hero__actions class: the nav's own button hides while this one is on screen. -->
+        <div class="say">
+          <span class="say__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="say__body">
+            <p class="say__text">Want me to book your free audit?</p>
+            <div class="hero__actions say__actions">
+              <a class="btn btn--primary btn--small" href="#contact">Book a free audit</a>
+              <a class="link say__link" href="#day">See a day at work first</a>
+            </div>
+          </div>
+        </div>
+        <div class="side side--left">
+          <span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"></rect><path d="M2.5 8.5h15M7 2v4M13 2v4"></path></svg></span>
+          <b>New booking, Thursday 10:00</b>
+          <span>Your assistant booked it at 21:47, while you were closed.</span>
+        </div>
+        <div class="side side--right">
+          <span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3.5h12A1.5 1.5 0 0 1 17.5 5v8a1.5 1.5 0 0 1-1.5 1.5H9.5L6 17.5v-3H4A1.5 1.5 0 0 1 2.5 13V5A1.5 1.5 0 0 1 4 3.5z"></path><path d="M6.5 7.5h7M6.5 10.5h4.5"></path></svg></span>
+          <b>Replied on WhatsApp</b>
+          <span>Questions answered at any hour, in your words.</span>
+        </div>
+        <!-- Penny's mascot drawing (assets/penny/penny-mascot.svg), placed inline so her head, eye and
+             chest light can move. Same drawing as the file, ids prefixed h- so they don't clash. -->
+        <!-- Tapping her opens her chat (main.js treats her like the other "Ask Penny" buttons) -->
+        <!-- Her moving parts are separate layers on the same 200x260 grid (body, chest light, head, eye),
+             so phones move them on the graphics chip instead of redrawing her, blurs and all, every frame. -->
+        <svg class="orbit__net" aria-hidden="true" viewBox="0 0 1100 406"><path d="M258 242 C 396.48 242, 350.32000000000005 366.1, 488.8 366.1"></path><circle cx="258" cy="242" r="2.5"></circle><circle cx="488.8" cy="366.1" r="2.5"></circle><path d="M843 205.9 C 703.9200000000001 205.9, 750.28 366.1, 611.2 366.1"></path><circle cx="843" cy="205.9" r="2.5"></circle><circle cx="611.2" cy="366.1" r="2.5"></circle></svg><button type="button" class="orbit__penny" aria-label="Chat with Penny" aria-expanded="false" aria-controls="penny" data-penny-toggle="">
+          <span class="pm-stack">
+          <svg viewBox="0 -10 200 260" focusable="false" aria-hidden="true">
+            <defs><linearGradient id="h-pa" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="48.4"><stop offset="0" stop-color="#7fd0f2"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop></linearGradient>
+            <linearGradient id="h-headFill" gradientUnits="userSpaceOnUse" x1="60" y1="58" x2="130" y2="168"><stop offset="0" stop-color="#33405f"></stop><stop offset="0.55" stop-color="#1f2943"></stop><stop offset="1" stop-color="#141a2c"></stop></linearGradient>
+            <linearGradient id="h-bodyFill" gradientUnits="userSpaceOnUse" x1="60" y1="184" x2="120" y2="330"><stop offset="0" stop-color="#2d3957"></stop><stop offset="0.5" stop-color="#1b2339"></stop><stop offset="1" stop-color="#10162a"></stop></linearGradient>
+            <linearGradient id="h-rim" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="170"><stop offset="0" stop-color="#e4e8ef"></stop><stop offset="0.5" stop-color="#b3b9c7"></stop><stop offset="1" stop-color="#7c8396"></stop></linearGradient>
+            <linearGradient id="h-rimBody" gradientUnits="userSpaceOnUse" x1="0" y1="182" x2="0" y2="300"><stop offset="0" stop-color="#d7dce5"></stop><stop offset="1" stop-color="#6f7689"></stop></linearGradient>
+            <linearGradient id="h-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d94a6"></stop><stop offset="0.5" stop-color="#dde1e8"></stop><stop offset="1" stop-color="#959cae"></stop></linearGradient>
+            <radialGradient id="h-visor" cx="100" cy="102" r="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5cbbe6" stop-opacity="0.24"></stop><stop offset="1" stop-color="#5cbbe6" stop-opacity="0"></stop></radialGradient>
+            <radialGradient id="h-chest" cx="100" cy="216" r="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bfe9ff"></stop><stop offset="0.5" stop-color="#4aa3dc"></stop><stop offset="1" stop-color="#2a6cb2"></stop></radialGradient>
+            <radialGradient id="h-disc" cx="100" cy="70" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1d2744"></stop><stop offset="1" stop-color="#0c111f"></stop></radialGradient>
+            <filter id="h-soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+            <filter id="h-soft3" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+            <filter id="h-soft1" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.4"></feGaussianBlur></filter>
+            </defs>
+            <rect x="84" y="160" width="32" height="30" rx="6" fill="url(#h-metal)"></rect>
+            <path d="M36 254 L36 210 Q36 184 62 184 L138 184 Q164 184 164 210 L164 254" fill="url(#h-bodyFill)" stroke="url(#h-rimBody)" stroke-width="4" stroke-linejoin="round"></path>
+            <path d="M48 214 Q50 196 68 194 L118 194" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="5" stroke-linecap="round" filter="url(#h-soft1)"></path>
+            <ellipse cx="100" cy="186" rx="50" ry="7" fill="#070b14" opacity="0.45" filter="url(#h-soft3)"></ellipse>
+          </svg>
+          <span class="pm-light"><svg viewBox="0 -10 200 260" focusable="false" aria-hidden="true">
+            <circle cx="100" cy="216" r="16" fill="#5cbbe6" opacity="0.30" filter="url(#h-soft3)"></circle>
+            <circle cx="100" cy="216" r="7" fill="url(#h-chest)"></circle>
+          </svg></span>
+          <span class="pm-head"><svg viewBox="0 -10 200 260" focusable="false" aria-hidden="true">
+            <line x1="100" y1="40" x2="100" y2="60" stroke="#b9bfcc" stroke-width="5" stroke-linecap="round"></line>
+            <path d="M100 8 L115.6 48.4 Q109.12 44.4 100 40.8 Q90.88 44.4 84.4 48.4 Z" fill="url(#h-pa)"></path>
+            <path d="M100 8 L104.5 19.6 L100 18 Z" fill="#ffffff" opacity="0.35"></path>
+            <rect x="98.88" y="19.2" width="2.24" height="17.04" rx="1.12" fill="#061a3c"></rect>
+            <rect x="22" y="96" width="16" height="32" rx="7" fill="url(#h-metal)"></rect>
+            <rect x="162" y="96" width="16" height="32" rx="7" fill="url(#h-metal)"></rect>
+            <rect x="36" y="58" width="128" height="110" rx="36" fill="url(#h-headFill)" stroke="url(#h-rim)" stroke-width="4"></rect>
+            <path d="M58 72 Q70 62 96 62" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round" filter="url(#h-soft1)"></path>
+            <circle cx="100" cy="102" r="46" fill="url(#h-visor)"></circle>
+            <path d="M88 146 Q100 155 112 146" fill="none" stroke="#c9ced8" stroke-width="4.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="pm-eye"><svg viewBox="0 -10 200 260" focusable="false" aria-hidden="true">
+            <circle cx="100" cy="102" r="30" fill="none" stroke="#5cbbe6" stroke-width="3.2" opacity="0.5" filter="url(#h-soft1)"></circle>
+            <circle cx="100" cy="102" r="30" fill="none" stroke="#dfe3ea" stroke-width="3.2"></circle>
+            <circle cx="100" cy="102" r="18.2" fill="none" stroke="#dfe3ea" stroke-width="3.2"></circle>
+            <circle cx="100" cy="102" r="6.5" fill="#eef1f5"></circle>
+            <circle cx="97.6" cy="99.6" r="1.8" fill="#ffffff" opacity="0.9"></circle>
+          </svg></span></span>
+          </span>
+        </button>
+        <p class="sr-only">What your assistant did tonight:</p>
+        <div class="ocard ocard--a"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"></rect><path d="M2.5 8.5h15M7 2v4M13 2v4"></path></svg></span><p><b>Booked</b><span>Thu 10:00, gel nails</span></p></div>
+        <div class="ocard ocard--b"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 2.5h7l4 4V16a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 3.5 16V4A1.5 1.5 0 0 1 5 2.5z"></path><path d="M12 2.5V7h4M7 11h6M7 14h4"></path></svg></span><p><b>Quote sent</b><span>Geyser repair, 18:42</span></p></div>
+        <div class="ocard ocard--c"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11V7.5a5 5 0 0 0-5-5zM8 16.5a2 2 0 0 0 4 0"></path></svg></span><p><b>Reminder sent</b><span>Tomorrow, 09:30</span></p></div>
+        <!-- Phones: everything Penny did, as a stack of notifications (cycles; still with reduced motion) -->
+        <ul class="nstack" aria-label="What your assistant did tonight" data-nstack="">
+          <li class="ncard is-2"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"></rect><path d="M2.5 8.5h15M7 2v4M13 2v4"></path></svg></span><p><b>Booked</b><span>Thu 10:00, gel nails</span></p></li>
+          <li class="ncard is-1"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 2.5h7l4 4V16a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 3.5 16V4A1.5 1.5 0 0 1 5 2.5z"></path><path d="M12 2.5V7h4M7 11h6M7 14h4"></path></svg></span><p><b>Quote sent</b><span>Geyser repair, 18:42</span></p></li>
+          <li class="ncard is-0"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11V7.5a5 5 0 0 0-5-5zM8 16.5a2 2 0 0 0 4 0"></path></svg></span><p><b>Reminder sent</b><span>Tomorrow, 09:30</span></p></li>
+          <li class="ncard"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3.5h12A1.5 1.5 0 0 1 17.5 5v8a1.5 1.5 0 0 1-1.5 1.5H9.5L6 17.5v-3H4A1.5 1.5 0 0 1 2.5 13V5A1.5 1.5 0 0 1 4 3.5z"></path><path d="M6.5 7.5h7M6.5 10.5h4.5"></path></svg></span><p><b>Replied on WhatsApp</b><span>At 23:10, in your words</span></p></li>
+          <li class="ncard"><span class="oicon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"></rect><path d="M2.5 8.5h15M7 2v4M13 2v4"></path></svg></span><p><b>New booking</b><span>Booked at 21:47, while you were closed</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- A day at your business: pinned while the clock runs from 07:10 to 02:00 -->
+    <section class="day" id="day" aria-labelledby="day-title">
+      <div class="day__intro">
+        <h2 class="day__title h-split" id="day-title"><span class="h-split__bold">A day</span> <span class="h-split__soft">at your business</span></h2>
+        <p class="day__lede">
+          Pick a business and scroll through its day.
+          These are three examples. Penny is Penstone’s own assistant, and a working example of what we build.
+          Your business gets its own assistant, with a name you choose, your words and your prices.
+        </p>
+      </div>
+
+      <div class="day__track" data-day="">
+        <div class="day__stage">
+          <div class="day__copy">
+            <div class="biz" role="group" aria-label="Choose a business" data-biz-switch="" style="--i: 0;">
+              <span class="biz__thumb" aria-hidden="true"></span>
+              <button type="button" class="biz__btn" data-biz-pick="plumber" aria-pressed="true">Plumber</button>
+              <button type="button" class="biz__btn" data-biz-pick="salon" aria-pressed="false">Salon</button>
+              <button type="button" class="biz__btn" data-biz-pick="security" aria-pressed="false">Security</button>
+            </div>
+
+            <p class="clock" aria-hidden="true">
+              <span data-digit="">0</span><span data-digit="">7</span><span class="clock__colon">:</span><span data-digit="">1</span><span data-digit="">0</span>
+            </p>
+
+            <div class="moments">
+              <article class="moment is-active" data-moment="" data-biz="plumber" data-time="07:10" aria-hidden="false">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A booking comes in before you’ve opened.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="plumber" data-time="09:30" aria-hidden="false">
+                <p class="moment__by">Your website</p>
+                <h3 class="moment__title">New customers look you up. There’s something good to find.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="plumber" data-time="13:00" aria-hidden="false">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A quote goes out while you’re on a job.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="plumber" data-time="18:00" aria-hidden="false">
+                <p class="moment__by">Automatic reminders</p>
+                <h3 class="moment__title">Tomorrow’s customers get a reminder.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="plumber" data-time="22:41" aria-hidden="false">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A new customer asks a question after hours.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="plumber" data-time="02:00" aria-hidden="false">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A burst pipe at 2am gets a calm, clear answer.</h3>
+              </article>
+
+              <!-- Salon -->
+              <article class="moment" data-moment="" data-biz="salon" data-time="07:10" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">Your first booking is in before you’ve opened.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="salon" data-time="09:30" aria-hidden="true">
+                <p class="moment__by">Your website</p>
+                <h3 class="moment__title">Someone nearby searches for a salon. You’re easy to find.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="salon" data-time="13:00" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A price question is answered while you’re with a client.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="salon" data-time="18:00" aria-hidden="true">
+                <p class="moment__by">Automatic reminders</p>
+                <h3 class="moment__title">Tomorrow’s clients get a reminder.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="salon" data-time="22:41" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A booking is moved after hours.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="salon" data-time="02:00" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">Someone books at 2am, when they finally remember.</h3>
+              </article>
+
+              <!-- Security company -->
+              <article class="moment" data-moment="" data-biz="security" data-time="07:10" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A site visit is booked before the office opens.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="security" data-time="09:30" aria-hidden="true">
+                <p class="moment__by">Your website</p>
+                <h3 class="moment__title">People comparing security companies find clear answers about you.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="security" data-time="13:00" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A quote goes out while your team is out on site.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="security" data-time="18:00" aria-hidden="true">
+                <p class="moment__by">Automatic reminders</p>
+                <h3 class="moment__title">Tomorrow’s alarm services get a reminder.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="security" data-time="22:41" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A new customer asks about cameras after hours.</h3>
+              </article>
+              <article class="moment" data-moment="" data-biz="security" data-time="02:00" aria-hidden="true">
+                <p class="moment__by">Your assistant</p>
+                <h3 class="moment__title">A 2am scare gets clear steps and the control room’s number.</h3>
+              </article>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline__track"><div class="timeline__fill" data-fill="" style="transform: scaleX(0.0833);"></div></div>
+              <ol class="timeline__list" aria-label="Jump to a time of day">
+                <li><button type="button" data-jump="" aria-label="07:10, A booking comes in before you’ve opened." aria-current="step" class="is-reached">07:10</button></li>
+                <li><button type="button" data-jump="" aria-label="09:30, New customers look you up. There’s something good to find.">09:30</button></li>
+                <li><button type="button" data-jump="" aria-label="13:00, A quote goes out while you’re on a job.">13:00</button></li>
+                <li><button type="button" data-jump="" aria-label="18:00, Tomorrow’s customers get a reminder.">18:00</button></li>
+                <li><button type="button" data-jump="" aria-label="22:41, A new customer asks a question after hours.">22:41</button></li>
+                <li><button type="button" data-jump="" aria-label="02:00, A burst pipe at 2am gets a calm, clear answer.">02:00</button></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Illustration only: the same story is told in the text beside it -->
+          <div class="day__phone" aria-hidden="true">
+            <div class="phone" data-phone="">
+              <div class="phone__screen">
+                <span class="phone__island"></span>
+                <div class="phone__status">
+                  <span data-phone-time="">07:10</span>
+                  <span class="phone__icons">
+                    <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+                    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"></rect><rect x="2" y="2" width="16" height="8" rx="1.8"></rect><rect x="23.5" y="4" width="1.8" height="4" rx=".9" opacity=".45"></rect></svg>
+                  </span>
+                </div>
+
+                <!-- 07:10 booking -->
+                <div class="screen is-active" data-screen="" data-biz="plumber">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Hi, our kitchen tap is dripping. Can someone come out?<time>07:10</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Tomorrow at 08:30 is free. Shall I book it?<time>07:10</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Yes please<time>07:11</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- 09:30 search -->
+                <div class="screen screen--search" data-screen="" data-biz="plumber">
+                  <div class="search">
+                    <div class="search__bar">
+                      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"></circle><path d="m11 11 3.5 3.5"></path></svg>
+                      <span>plumber near me</span>
+                    </div>
+                    <div class="search__tabs"><span class="is-on">All</span><span>Maps</span><span>Images</span><span>News</span></div>
+                    <div class="result pop" style="--t:250">
+                      <div class="result__site">
+                        <span class="result__icon">YB</span>
+                        <span class="result__meta"><span class="result__name">Your business</span><span class="result__url">yourbusiness.co.za</span></span>
+                      </div>
+                      <p class="result__title">Plumber in Durbanville: burst pipes, geysers and leaks</p>
+                      <p class="result__desc">Call-outs across the northern suburbs, day or night.</p>
+                      <div class="result__chips"><span>Website</span><span>Call</span><span>WhatsApp</span></div>
+                    </div>
+                    <div class="ghost pop" style="--t:600"><span></span><span></span><span></span></div>
+                    <div class="ghost pop" style="--t:850"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+
+                <!-- 13:00 quote -->
+                <div class="screen" data-screen="" data-biz="plumber">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">How much to replace a 150 litre geyser?<time>13:00</time></p>
+                    <div class="slot" style="--t:650;--dur:900"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Here’s your quote, with fitting and the certificate included.<time>13:00</time></p></div>
+                    <div class="slot" style="--t:1850;--dur:600"><span class="typing"><i></i><i></i><i></i></span>
+                      <div class="msg msg--in msg--doc pop">
+                        <span class="doc">
+                          <svg class="doc__icon" viewBox="0 0 24 28"><path d="M3 0h12l9 9v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"></path><path class="doc__fold" d="M15 0v7a2 2 0 0 0 2 2h7"></path></svg>
+                          <span class="doc__text"><b>Geyser replacement quote</b><small>PDF, 1 page</small></span>
+                        </span>
+                        <time>13:01</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- 18:00 reminder -->
+                <div class="screen" data-screen="" data-biz="plumber">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--in pop" style="--t:250">Hi Thandi, see you tomorrow at 10:00 for your geyser. Reply 1 to confirm, or 2 to move it.<time>18:00</time></p>
+                    <p class="msg msg--out pop" style="--t:1300">1<time>18:04</time></p>
+                    <div class="slot" style="--t:1750;--dur:700"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Thanks, see you at 10.<time>18:04</time></p></div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- 22:41 after hours (phone in dark mode) -->
+                <div class="screen screen--night" data-screen="" data-biz="plumber">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Do you charge extra on a Saturday?<time>22:41</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">No, Saturday mornings are the normal rate. Want me to book you in?<time>22:41</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Please<time>22:42</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- 02:00 emergency (phone in dark mode) -->
+                <div class="screen screen--night" data-screen="" data-biz="plumber">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Sorry it’s so late. A pipe just burst in our kitchen<time>02:00</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Don’t apologise. Close the main water valve if you can.<time>02:00</time></p></div>
+                    <div class="slot" style="--t:1750;--dur:700"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">For burst pipes, call our 24-hour emergency line: it’s in the next message. The team will see this first thing too.<time>02:00</time></p></div>
+                    <!-- A contact card, no digits shown: never a made-up number on the site -->
+                    <div class="slot" style="--t:2900;--dur:500"><span class="typing"><i></i><i></i><i></i></span>
+                      <div class="msg msg--in msg--doc pop">
+                        <span class="doc doc--contact">
+                          <svg class="doc__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><path class="doc__phone" d="M9.2 6.5 10.6 9a1 1 0 0 1-.2 1.2l-.9.8a8 8 0 0 0 3.5 3.5l.8-.9a1 1 0 0 1 1.2-.2l2.5 1.4a1 1 0 0 1 .4 1.3l-.6 1.1a2 2 0 0 1-2.1 1A11 11 0 0 1 6.2 9.4a2 2 0 0 1 1-2.1l1.1-.6a1 1 0 0 1 .9-.2z"></path></svg>
+                          <span class="doc__text"><b>Emergency plumber</b><small>24 hours, tap to call</small></span>
+                        </span>
+                        <time>02:00</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- Salon day -->
+                <div class="screen" data-screen="" data-biz="salon">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YS</span>
+                    <span class="chat__who"><span class="chat__name">Your salon</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Hi! Can I book a cut and colour on Saturday?<time>07:10</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Lerato has 09:00 or 11:30 free. Which suits you?<time>07:10</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">09:00 please<time>07:11</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--search" data-screen="" data-biz="salon">
+                  <div class="search">
+                    <div class="search__bar">
+                      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"></circle><path d="m11 11 3.5 3.5"></path></svg>
+                      <span>hair salon near me</span>
+                    </div>
+                    <div class="search__tabs"><span class="is-on">All</span><span>Maps</span><span>Images</span><span>News</span></div>
+                    <div class="result pop" style="--t:250">
+                      <div class="result__site">
+                        <span class="result__icon">YS</span>
+                        <span class="result__meta"><span class="result__name">Your salon</span><span class="result__url">yourbusiness.co.za</span></span>
+                      </div>
+                      <p class="result__title">Hair salon in Durbanville: cuts, colour and nails</p>
+                      <p class="result__desc">Book online or on WhatsApp, any time.</p>
+                      <div class="result__chips"><span>Website</span><span>Book</span><span>WhatsApp</span></div>
+                    </div>
+                    <div class="ghost pop" style="--t:600"><span></span><span></span><span></span></div>
+                    <div class="ghost pop" style="--t:850"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+
+                <div class="screen" data-screen="" data-biz="salon">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YS</span>
+                    <span class="chat__who"><span class="chat__name">Your salon</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">How much is a full set of gel nails?<time>13:00</time></p>
+                    <div class="slot" style="--t:650;--dur:900"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Here’s our price list, with all our nail options.<time>13:00</time></p></div>
+                    <div class="slot" style="--t:1850;--dur:600"><span class="typing"><i></i><i></i><i></i></span>
+                      <div class="msg msg--in msg--doc pop">
+                        <span class="doc">
+                          <svg class="doc__icon" viewBox="0 0 24 28"><path d="M3 0h12l9 9v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"></path><path class="doc__fold" d="M15 0v7a2 2 0 0 0 2 2h7"></path></svg>
+                          <span class="doc__text"><b>Nail price list</b><small>PDF, 1 page</small></span>
+                        </span>
+                        <time>13:01</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen" data-screen="" data-biz="salon">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YS</span>
+                    <span class="chat__who"><span class="chat__name">Your salon</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--in pop" style="--t:250">Hi Ayesha, see you tomorrow at 14:00 for brows. Reply 1 to confirm, or 2 to move it.<time>18:00</time></p>
+                    <p class="msg msg--out pop" style="--t:1300">1<time>18:03</time></p>
+                    <div class="slot" style="--t:1750;--dur:700"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Thanks, see you at 2.<time>18:03</time></p></div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--night" data-screen="" data-biz="salon">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YS</span>
+                    <span class="chat__who"><span class="chat__name">Your salon</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Can I move tomorrow’s 10:00 to next week?<time>22:41</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Of course. Tuesday at 10:00 is free. Shall I move you?<time>22:41</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Yes please<time>22:42</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--night" data-screen="" data-biz="salon">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YS</span>
+                    <span class="chat__who"><span class="chat__name">Your salon</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Sorry for the time! Can I book a blow-dry for Friday?<time>02:00</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Not too late at all. Friday at 15:30 is free. Shall I book it?<time>02:00</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Yes please<time>02:01</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <!-- Security company day -->
+                <div class="screen" data-screen="" data-biz="security">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Hi, we want an alarm and armed response for our house. Can someone come and quote?<time>07:10</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Tomorrow at 09:00 is free for a site visit. Shall I book it?<time>07:10</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Yes please<time>07:11</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--search" data-screen="" data-biz="security">
+                  <div class="search">
+                    <div class="search__bar">
+                      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"></circle><path d="m11 11 3.5 3.5"></path></svg>
+                      <span>armed response near me</span>
+                    </div>
+                    <div class="search__tabs"><span class="is-on">All</span><span>Maps</span><span>Images</span><span>News</span></div>
+                    <div class="result pop" style="--t:250">
+                      <div class="result__site">
+                        <span class="result__icon">YB</span>
+                        <span class="result__meta"><span class="result__name">Your business</span><span class="result__url">yourbusiness.co.za</span></span>
+                      </div>
+                      <p class="result__title">Armed response in Durbanville: alarms, CCTV and guarding</p>
+                      <p class="result__desc">A 24-hour control room, with response across the northern suburbs.</p>
+                      <div class="result__chips"><span>Website</span><span>Call</span><span>WhatsApp</span></div>
+                    </div>
+                    <div class="ghost pop" style="--t:600"><span></span><span></span><span></span></div>
+                    <div class="ghost pop" style="--t:850"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+
+                <div class="screen" data-screen="" data-biz="security">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">How much for an alarm and armed response on a 3-bedroom house?<time>13:00</time></p>
+                    <div class="slot" style="--t:650;--dur:900"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Here’s your quote, with installation and monthly monitoring included.<time>13:00</time></p></div>
+                    <div class="slot" style="--t:1850;--dur:600"><span class="typing"><i></i><i></i><i></i></span>
+                      <div class="msg msg--in msg--doc pop">
+                        <span class="doc">
+                          <svg class="doc__icon" viewBox="0 0 24 28"><path d="M3 0h12l9 9v17a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"></path><path class="doc__fold" d="M15 0v7a2 2 0 0 0 2 2h7"></path></svg>
+                          <span class="doc__text"><b>Alarm and armed response quote</b><small>PDF, 1 page</small></span>
+                        </span>
+                        <time>13:01</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen" data-screen="" data-biz="security">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--in pop" style="--t:250">Hi Pieter, our technician comes tomorrow at 10:00 to service your alarm. Reply 1 to confirm, or 2 to move it.<time>18:00</time></p>
+                    <p class="msg msg--out pop" style="--t:1300">1<time>18:05</time></p>
+                    <div class="slot" style="--t:1750;--dur:700"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Thanks, Pieter. See you at 10.<time>18:05</time></p></div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--night" data-screen="" data-biz="security">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">Do you also install CCTV cameras?<time>22:41</time></p>
+                    <div class="slot" style="--t:650;--dur:800"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Yes, and we can link them to our control room. Want me to book a free site visit?<time>22:41</time></p></div>
+                    <p class="msg msg--out pop" style="--t:2000">Yes please<time>22:42</time></p>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+
+                <div class="screen screen--night" data-screen="" data-biz="security">
+                  <div class="chat__head">
+                    <svg class="chat__back" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6"></path></svg>
+                    <span class="chat__avatar">YB</span>
+                    <span class="chat__who"><span class="chat__name">Your business</span><span class="chat__sub">Business account</span></span>
+                  </div>
+                  <div class="chat__body">
+                    <span class="chat__day">Today</span>
+                    <p class="msg msg--out pop" style="--t:200">I think someone is in our yard<time>02:00</time></p>
+                    <div class="slot" style="--t:650;--dur:900"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Stay inside and keep your doors locked. If you’re in danger, press your panic button now.<time>02:00</time></p></div>
+                    <div class="slot" style="--t:1850;--dur:700"><span class="typing"><i></i><i></i><i></i></span><p class="msg msg--in pop">Or call our 24-hour control room: it’s in the next message.<time>02:00</time></p></div>
+                    <!-- A contact card, no digits shown: never a made-up number on the site -->
+                    <div class="slot" style="--t:2900;--dur:500"><span class="typing"><i></i><i></i><i></i></span>
+                      <div class="msg msg--in msg--doc pop">
+                        <span class="doc doc--contact">
+                          <svg class="doc__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><path class="doc__phone" d="M9.2 6.5 10.6 9a1 1 0 0 1-.2 1.2l-.9.8a8 8 0 0 0 3.5 3.5l.8-.9a1 1 0 0 1 1.2-.2l2.5 1.4a1 1 0 0 1 .4 1.3l-.6 1.1a2 2 0 0 1-2.1 1A11 11 0 0 1 6.2 9.4a2 2 0 0 1 1-2.1l1.1-.6a1 1 0 0 1 .9-.2z"></path></svg>
+                          <span class="doc__text"><b>Control room</b><small>24 hours, tap to call</small></span>
+                        </span>
+                        <time>02:00</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat__composer"><span class="chat__input">Message</span><span class="chat__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"></rect><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"></path></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services: the intro stays put on the left while three groups scroll past on the right -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__inner">
+        <div class="services__aside">
+          <h2 class="services__title h-split" id="services-title"><span class="h-split__bold">What Penstone</span> <span class="h-split__soft">builds for you</span></h2>
+          <p class="services__lede">Three parts that work together. Start with one, and add the rest when you’re ready.</p>
+          <ul class="svc-index">
+            <li><a href="#find" data-svc-link="" aria-current="true">Easy to find, easy to trust</a></li>
+            <li><a href="#answer" data-svc-link="">No enquiry left waiting</a></li>
+            <li><a href="#care" data-svc-link="">Looked after, every month</a></li>
+          </ul>
+        </div>
+
+        <div class="services__groups">
+          <!-- 1. Website and online presence -->
+          <article class="svc is-in" id="find" data-svc="">
+            <div class="svc__visual" aria-hidden="true">
+              <div class="browser layer" style="--l:0">
+                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">yourbusiness.co.za</span></div>
+                <div class="browser__page">
+                  <div>
+                    <p class="browser__title">Saturday slots go fast.</p>
+                    <p class="browser__text">Cuts, colour and nails in Durbanville. Book on WhatsApp in a minute.</p>
+                    <span class="browser__btn">Book on WhatsApp</span>
+                  </div>
+                  <div class="browser__photos"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="gcard layer" style="--l:1">
+                <p class="gcard__name">Your business</p>
+                <p class="gcard__meta">Hair salon in Durbanville</p>
+                <p class="gcard__meta">Open until 17:00</p>
+                <div class="gcard__chips"><span>Book</span><span>Call</span><span>Directions</span></div>
+              </div>
+              <div class="mailchip layer" style="--l:2">
+                <svg viewBox="0 0 20 16"><rect x="1" y="1" width="18" height="14" rx="3"></rect><path d="m2 3 8 6 8-6"></path></svg>
+                hello@yourbusiness.co.za
+              </div>
+            </div>
+            <h3 class="svc__title">Easy to find, easy to trust.</h3>
+            <ul class="svc__list" data-ticks="">
+              <li style="--i:0"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>A fast website in your own words</li>
+              <li style="--i:1"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Your Google listing, complete and correct</li>
+              <li style="--i:2"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>A business email on your own domain</li>
+              <li style="--i:3"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>WhatsApp Business set up properly</li>
+              <li style="--i:4"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Logo and photos, if you need them</li>
+              <li style="--i:5"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Small tools that save you time, like a quote calculator</li>
+            </ul>
+            <p class="svc__note">Your domain, website and accounts stay in your name.</p>
+          </article>
+
+          <!-- 2. The assistant -->
+          <article class="svc is-in" id="answer" data-svc="">
+            <div class="svc__visual" aria-hidden="true">
+              <ul class="events">
+                <li class="event layer" style="--l:0">
+                  <span class="event__icon"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"></rect><path d="M2.5 8.5h15M7 2v4M13 2v4"></path></svg></span>
+                  <span><b>Appointment booked</b><small>Barber: cut and beard trim, tomorrow at 08:30.</small></span>
+                  <time>07:11</time>
+                </li>
+                <li class="event layer" style="--l:1">
+                  <span class="event__icon"><svg viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11V7.5a5 5 0 0 0-5-5zM8 16.5a2 2 0 0 0 4 0"></path></svg></span>
+                  <span><b>Reminder confirmed</b><small>Hair salon: Thandi replied “1” for Saturday.</small></span>
+                  <time>09:40</time>
+                </li>
+                <li class="event layer" style="--l:2">
+                  <span class="event__icon"><svg viewBox="0 0 20 20"><path d="M5 2.5h7l4 4V16a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 3.5 16V4A1.5 1.5 0 0 1 5 2.5z"></path><path d="M12 2.5V7h4M7 11h6M7 14h4"></path></svg></span>
+                  <span><b>Quote sent</b><small>Plumber: geyser replacement, in your name.</small></span>
+                  <time>13:01</time>
+                </li>
+                <li class="event event--you layer" style="--l:3">
+                  <span class="event__icon"><svg viewBox="0 0 20 20"><path d="M4 3.5h12A1.5 1.5 0 0 1 17.5 5v8a1.5 1.5 0 0 1-1.5 1.5H9.5L6 17.5v-3H4A1.5 1.5 0 0 1 2.5 13V5A1.5 1.5 0 0 1 4 3.5z"></path><path d="M6.5 7.5h7M6.5 10.5h4.5"></path></svg></span>
+                  <span><b>Handed to you</b><small>Shop: a customer wants 40 units for an event.</small></span>
+                  <time>19:20</time>
+                </li>
+              </ul>
+            </div>
+            <h3 class="svc__title">No enquiry left waiting.</h3>
+            <ul class="svc__list" data-ticks="">
+              <li style="--i:0"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Answers day and night, on WhatsApp and your website</li>
+              <li style="--i:1"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Bookings, orders and payments, straight from the chat</li>
+              <li style="--i:2"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Reminders customers confirm with one tap</li>
+              <li style="--i:3"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Quotes for your standard prices, in your name</li>
+              <li style="--i:4"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Follow-ups on quotes that went quiet</li>
+              <li style="--i:5"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>A hand-over to you, on WhatsApp, when a person is needed</li>
+            </ul>
+            <p class="svc__note">You see every conversation and can step in at any time.</p>
+          </article>
+
+          <!-- 3. Care -->
+          <article class="svc is-in" id="care" data-svc="">
+            <div class="svc__visual" aria-hidden="true">
+              <div class="report layer" style="--l:0">
+                <div class="report__head"><b>Monthly check</b><span>November</span></div>
+                <ul class="report__rows">
+                  <li><span class="tick"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Tested on iPhone and Android</li>
+                  <li><span class="tick"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Website speed checked</li>
+                  <li><span class="tick"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Assistant answers reviewed</li>
+                  <li><span class="tick"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>December hours updated</li>
+                  <li><span class="tick"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Backups in place</li>
+                </ul>
+                <p class="report__foot">Next check: 1 December</p>
+              </div>
+              <div class="note">
+                <p class="msg msg--out layer" style="--l:1">Can you add our new Saturday hours?</p>
+                <p class="msg msg--in layer" style="--l:2">Done. They’re on your site, your Google listing and your assistant.</p>
+              </div>
+            </div>
+            <h3 class="svc__title">Looked after, every month.</h3>
+            <ul class="svc__list" data-ticks="">
+              <li style="--i:0"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Testing on iPhone and Android before launch</li>
+              <li style="--i:1"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Changes when your hours, prices or services change</li>
+              <li style="--i:2"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Regular checks, so problems are caught early</li>
+              <li style="--i:3"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>A short monthly update in plain language</li>
+              <li style="--i:4"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>One WhatsApp number for anything you need</li>
+              <li style="--i:5"><span class="svc__tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path pathLength="1" d="m2.5 6.2 2.3 2.3 4.7-5"></path></svg></span>Customer data handled with care, under POPIA</li>
+            </ul>
+            <p class="svc__note">You deal with the people who built it, not a call centre.</p>
+          </article>
+          <!-- Everything we can set up: the six services, one line each; tap a row for what's included -->
+          <div class="kit" id="all">
+            <h3 class="kit__title">Everything we can set up</h3>
+            <p class="kit__lede">Pick what you need. Tap a line to see what’s included.</p>
+            <div class="kit__list">
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Messaging</span><span class="kit__line">Your assistant answers on WhatsApp and your website, day and night.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>Replies in your words, from information you’ve approved</li>
+                  <li>Answers the questions you get every day</li>
+                  <li>Hands the chat to you when a person is needed, with a WhatsApp message and a note on your dashboard</li>
+                </ul>
+              </div>
+            </details>
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Leads</span><span class="kit__line">Every enquiry is saved, followed up and flagged to you.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>All your enquiries in one list, not spread across phones</li>
+                  <li>Friendly follow-ups on WhatsApp or email</li>
+                  <li>A message to you when someone is ready to go ahead</li>
+                </ul>
+              </div>
+            </details>
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Bookings</span><span class="kit__line">Customers book, move and cancel without phoning you.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>Booking straight from the chat, at any hour</li>
+                  <li>Payments and orders taken in the same chat</li>
+                  <li>Works with your Google or Outlook calendar</li>
+                  <li>Reminders they confirm with one tap</li>
+                </ul>
+              </div>
+            </details>
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Quotes and admin</span><span class="kit__line">Quotes, invoices and paperwork go out in your name.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>Quotes for your standard-priced work, made from the customer’s details</li>
+                  <li>Invoices and documents created for you</li>
+                  <li>A reminder when something isn’t paid or signed yet</li>
+                </ul>
+              </div>
+            </details>
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Reporting</span><span class="kit__line">Your own dashboard: enquiries, bookings and chats at a glance.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>Enquiries, bookings and chats in one place</li>
+                  <li>Every branch in one view, if you have more than one</li>
+                  <li>Built on your data, and you own it</li>
+                </ul>
+              </div>
+            </details>
+            <details class="faq__item kit__item">
+              <summary class="faq__q kit__q"><span class="kit__head"><span class="kit__name">Websites</span><span class="kit__line">A fast website with your assistant built in.</span></span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="kit__a">
+                <ul class="kit__points">
+                  <li>Written in your words, designed for your business</li>
+                  <li>Quick on phones and set up for Google</li>
+                  <li>Hosting, updates and changes looked after</li>
+                </ul>
+              </div>
+            </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demos: one screen, three businesses. The videos are silent screen recordings with notes
+         on screen. Nothing downloads until a visitor presses play (preload="none" + a poster),
+         and they're served from our own site, so no YouTube cookies (see privacy.html).
+         Without JS the first video still plays with the browser's own controls. -->
+    <section class="demos" id="demos" aria-labelledby="demos-title" data-demos="">
+      <div class="demos__inner">
+        <div class="demos__intro">
+          <h2 class="demos__title h-split" id="demos-title"><span class="h-split__bold">See it</span> <span class="h-split__soft">working</span></h2>
+          <p class="demos__lede">Three systems we’ve built, each around one business. Pick one and press play. They’re silent, with notes on screen as you go.</p>
+        </div>
+
+        <div class="demos__picks" role="group" aria-label="Choose a demo">
+          <button type="button" class="demo-pick" aria-pressed="true" aria-controls="demo-screen" data-demo-pick="" data-src="assets/demos/salon-booking.mp4?v=2" data-poster="assets/demos/salon-booking.jpg" data-ratio="16 / 9" data-caption="demo-cap-salon">
+            <span class="demo-pick__name">Salon</span>
+            <span class="demo-pick__line">Bookings, deposits and a waitlist</span>
+            <span class="demo-pick__time">0:51</span>
+          </button>
+          <button type="button" class="demo-pick" aria-pressed="false" aria-controls="demo-screen" data-demo-pick="" data-src="assets/demos/security-platform.mp4?v=2" data-poster="assets/demos/security-platform.jpg" data-ratio="16 / 10" data-caption="demo-cap-security">
+            <span class="demo-pick__name">Security company</span>
+            <span class="demo-pick__line">Guards, the control room and the owner</span>
+            <span class="demo-pick__time">2:29</span>
+          </button>
+          <button type="button" class="demo-pick" aria-pressed="false" aria-controls="demo-screen" data-demo-pick="" data-src="assets/demos/doctor-rooms.mp4?v=2" data-poster="assets/demos/doctor-rooms.jpg" data-ratio="16 / 9" data-caption="demo-cap-doctor">
+            <span class="demo-pick__name">Doctor’s rooms</span>
+            <span class="demo-pick__line">Bookings after the rooms close</span>
+            <span class="demo-pick__time">1:04</span>
+          </button>
+        </div>
+
+        <figure class="demos__stage">
+          <div class="demo-screen" id="demo-screen" style="--ratio: 16 / 9">
+            <video class="demo-screen__video" src="assets/demos/salon-booking.mp4?v=2" poster="assets/demos/salon-booking.jpg" preload="none" playsinline="" muted="" data-demo-video="" aria-label="Salon demo: a client books a haircut on WhatsApp"></video>
+            <button type="button" class="demo-screen__play" data-demo-play="" aria-label="Play the salon demo">
+              <span class="demo-screen__pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+                <span class="demo-screen__play-text">Play the <span data-demo-name="">salon</span> demo</span>
+              </span>
+            </button>
+          </div>
+          <figcaption class="demos__caption">
+            <p id="demo-cap-salon" data-demo-cap="">A client asks for a Saturday haircut on WhatsApp. The assistant checks each stylist’s diary, takes a deposit for longer services and offers a cancelled slot to the waitlist. The same assistant answers on the salon’s website.</p>
+            <p id="demo-cap-security" data-demo-cap="" hidden="">A guard checks a till slip against the scale, and the AI checks the maths again from a photo of the slip. The control room sees every panic alert and how many seconds it took to answer, and the owner sees what was caught, in rands, for each site.</p>
+            <p id="demo-cap-doctor" data-demo-cap="" hidden="">A patient messages after the rooms have closed. The assistant takes their medical aid details, offers a video consult and holds the slot. Nothing goes into the diary until someone at the practice confirms it.</p>
+            <p class="demos__note">Shown with sample data, so no real customer details appear. <span class="demos__phone-tip">Turn your phone sideways or go full screen to read the details.</span></p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works: the plan, written onto one sheet as you scroll -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how__intro">
+        <h2 class="how__title h-split" id="how-title"><span class="h-split__bold">How</span> <span class="h-split__soft">it works</span></h2>
+        <p class="how__lede">Five steps, agreed in writing before any work starts, so you always know what happens next.</p>
+      </div>
+
+      <div class="plan" data-plan="">
+        <div class="plan__head">
+          <div>
+            <p class="plan__title">Your plan</p>
+            <p class="plan__for">Prepared for: your business</p>
+          </div>
+          <svg class="plan__mark" viewBox="52.4 28.5 46 104.75" aria-hidden="true">
+            <defs>
+              <linearGradient id="pm-plan" gradientUnits="userSpaceOnUse" x1="0" y1="30.5" x2="0" y2="81">
+                <stop offset="0" stop-color="#5cbbe6"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M75.4 30.5 L94.9 81 Q86.8 76 75.4 71.5 Q64 76 55.9 81 Z" fill="url(#pm-plan)"></path>
+            <rect x="74" y="44.5" width="2.8" height="21.3" rx="1.4" fill="#061a3c"></rect>
+            <circle cx="75.4" cy="110.3" r="19.9" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+            <circle cx="75.4" cy="110.3" r="12.1" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+            <circle cx="75.4" cy="110.3" r="4.3" fill="#a0a6b5"></circle>
+          </svg>
+        </div>
+
+        <div class="plan__body">
+        <div class="plan__rule" aria-hidden="true"><span class="plan__fill" data-plan-fill="" style="transform: none;"></span></div>
+        <ol class="plan__steps">
+          <li class="step is-written" data-step="">
+            <span class="step__num">01</span>
+            <div class="step__body">
+              <h3 class="step__title">A free audit</h3>
+              <p class="step__text">We find where enquiries slip through. No obligation.</p>
+            </div>
+          </li>
+          <li class="step is-written" data-step="">
+            <span class="step__num">02</span>
+            <div class="step__body">
+              <h3 class="step__title">One fixed price, in writing</h3>
+              <p class="step__text">Nothing starts until you’ve said yes.</p>
+            </div>
+          </li>
+          <li class="step is-written" data-step="">
+            <span class="step__num">03</span>
+            <div class="step__body">
+              <h3 class="step__title">We build it and test it</h3>
+              <p class="step__text">In your words and prices, tested on real phones.</p>
+            </div>
+          </li>
+          <li class="step is-written" data-step="">
+            <span class="step__num">04</span>
+            <div class="step__body">
+              <h3 class="step__title">You go live</h3>
+              <p class="step__text">We switch it on together, and you see every conversation.</p>
+            </div>
+          </li>
+          <li class="step is-written" data-step="">
+            <span class="step__num">05</span>
+            <div class="step__body">
+              <h3 class="step__title">We look after it</h3>
+              <p class="step__text">Monthly checks, and changes when your business changes.</p>
+            </div>
+          </li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="how__cta">
+        <a class="btn btn--primary" href="#contact">Book a free audit</a>
+      </div>
+    </section>
+    <!-- About Penstone: who we are and what we build, then a note that Penny is ours and theirs
+         gets its own name. The paragraphs rise in one after another (js/main.js, [data-about]). -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <h2 class="about__title h-split" id="about-title"><span class="h-split__bold">We build the assistant</span> <span class="h-split__soft">your business has been missing.</span></h2>
+        <div class="about__body" data-about="">
+          <p style="--k:0">Penstone is a South African AI automation agency for small and medium businesses. We take the work that eats your day, like answering the same questions, booking customers in, sending reminders and following up, and we automate it.</p>
+          <p style="--k:1">At the heart of every system we build is an AI assistant, designed around your business. It learns your services, your prices and the way you work, and it handles your customers on WhatsApp and on the website we build for you, day and night. When something needs you, it hands the conversation straight to you.</p>
+          <p style="--k:2">There’s no standard assistant and no standard name. You choose what your assistant is called and what it takes care of. We build it, test it properly, and keep improving it after it goes live.</p>
+          <p class="about__penny" style="--k:3">
+            <span class="penny-face" aria-hidden="true"><img src="assets/penny/penny-avatar-small.svg" alt="" width="32" height="32"></span>
+            <span>Penny is Penstone’s own assistant. <button type="button" class="about__chat" aria-expanded="false" aria-controls="penny" data-penny-toggle="">Chat to her</button> to see what’s possible. Yours will have its own name.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Who you'll work with: the story, then both of you "sign" it -->
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="team__inner">
+        <h2 class="sr-only" id="team-title">Who you’ll work with</h2>
+        <p class="team__story"><span>A pen writes the plan.</span> <span>Stone makes it last.</span></p>
+        <p class="team__lede">We build the website and assistant your business runs on, and keep them working long after launch day. When your business changes, they change with it.</p>
+
+        <div class="team__signs" data-signs="">
+          <div class="sign" style="--k:0">
+            <p class="sign__name">Menzi Mkhithi</p>
+            <span class="sign__line" aria-hidden="true"></span>
+            <p class="sign__role">Builds your assistant and the automations behind it.</p>
+          </div>
+          <div class="sign" style="--k:1">
+            <p class="sign__name">Wazeer Isaacs</p>
+            <span class="sign__line" aria-hidden="true"></span>
+            <p class="sign__role">Builds your website and look online, and works on the automations with Menzi.</p>
+          </div>
+        </div>
+        <p class="team__where">Between us, we bring 8 years in software testing, QA and test automation. That’s why we test everything together, on real phones, before it goes live. We’re both based in the Western Cape, and meet you in person or on a call.</p>
+      </div>
+    </section>
+    <!-- FAQ: the questions owners ask before the audit. Native details/summary, so it works
+         with a keyboard and without the script. -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <div class="faq__aside">
+          <h2 class="faq__title h-split" id="faq-title"><span class="h-split__bold">Fair</span> <span class="h-split__soft">questions</span></h2>
+          <p class="faq__lede">What business owners usually ask us before the free audit. If yours isn’t here, Penny will gladly answer it.</p>
+          <button type="button" class="penny-toggle faq__penny" aria-expanded="false" aria-controls="penny" data-penny-toggle="">
+            <span class="penny-face" aria-hidden="true"><img src="assets/penny/penny-avatar-small.svg" alt="" width="32" height="32"></span>
+            <span class="penny-toggle__text">Ask Penny your question</span>
+          </button>
+        </div>
+
+        <div class="faq__list" data-faq="">
+          <details class="faq__item" style="--k:0">
+            <summary class="faq__q">How much does it cost?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>It depends on what your business needs, so we don’t guess. After the free audit you get one fixed price in writing: a once-off fee to build it, and a monthly fee to look after it. Nothing starts until you’ve said yes.</p></div>
+          </details>
+          <details class="faq__item" style="--k:1">
+            <summary class="faq__q">Do I need both a website and an assistant?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No, you can start with either one. They work best together, though: the website brings new customers in, and the assistant answers them, books them and follows up, so nobody slips through the gap between the two.</p></div>
+          </details>
+          <details class="faq__item" style="--k:2">
+            <summary class="faq__q">Do I need to be good with technology?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Not at all. We set everything up, test it with you and show you how it works before it goes live. If something needs changing later, you tell us and we change it.</p></div>
+          </details>
+          <details class="faq__item" style="--k:3">
+            <summary class="faq__q">Where does the assistant answer my customers?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>On WhatsApp and on your website, the places your customers already message you. It works on your own WhatsApp Business number, so customers keep messaging the number they already have. It answers in your tone, with your prices, hours and services.</p></div>
+          </details>
+          <details class="faq__item" style="--k:4">
+            <summary class="faq__q">Will my assistant be called Penny?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No. Penny is Penstone’s own assistant, and a working example of what we build. Your business gets its own assistant, set up just for you: a name you choose, your tone, and what it knows about your business. Your customers talk to your business, not to Penstone.</p></div>
+          </details>
+          <details class="faq__item" style="--k:5">
+            <summary class="faq__q">What happens when it can’t answer something?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>It doesn’t guess. Anything it isn’t sure about, or that needs a person, goes straight to you or your team, so someone can take it from there. You get a WhatsApp message and a note on your dashboard.</p></div>
+          </details>
+          <details class="faq__item" style="--k:6">
+            <summary class="faq__q">Is my customers’ information safe?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>We treat it as yours. Before anything goes live, we tell you exactly where your customers’ information is stored and get your OK, in line with POPIA.</p></div>
+          </details>
+          <details class="faq__item" style="--k:7">
+            <summary class="faq__q">What happens after launch?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>We look after it. When your hours, prices or services change, we update your website and assistant so they keep up with your business. That’s what the monthly fee covers.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- Contact: where every "Book a free audit" lands. The form is step 01 of the plan.
+         The form sends nothing itself: it opens WhatsApp to 063 995 4919 with the details typed in,
+         and the visitor taps send. Penstone's assistant answers that number. WhatsApp only, no calls. -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <div class="contact__aside">
+          <h2 class="contact__title h-split" id="contact-title"><span class="h-split__bold">Book your</span> <span class="h-split__soft">free audit</span></h2>
+          <p class="contact__lede">Tell us a little about your business and we’ll set up a time to meet, in person or on a call. It’s free, and you’re under no obligation.</p>
+
+          <div class="contact__ways">
+            <a class="btn btn--quiet" href="https://wa.me/27639954919?text=Hi%20Penstone%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20a%20free%20audit." target="_blank" rel="noopener">
+              <svg class="btn__wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"></path><path class="btn__wa-phone" d="M8.6 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2 2.1.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.6-.5.4-1.4.7-2.5.3-1.6-.5-3.6-2-4.7-3.9-.7-1.2-.8-2.2-.4-3z"></path></svg>
+              WhatsApp 063 995 4919
+            </a>
+            <button type="button" class="penny-toggle" aria-expanded="false" aria-controls="penny" data-penny-toggle="">
+              <span class="penny-face" aria-hidden="true"><img src="assets/penny/penny-avatar-small.svg" alt="" width="32" height="32"></span>
+              <span class="penny-toggle__text">Or ask Penny here on the site</span>
+            </button>
+          </div>
+          <p class="contact__note">Penny, our AI assistant, answers both, day and night, and passes you to one of us when you need a person. Prefer email? <a class="link" href="mailto:hello@penstone.co.za">hello@penstone.co.za</a></p>
+        </div>
+
+        <div class="audit" data-audit="">
+          <div class="audit__head">
+            <p class="audit__title">Your plan</p>
+            <p class="audit__step"><span>01</span> A free audit</p>
+          </div>
+
+          <form class="audit__form" novalidate="" data-audit-form="">
+            <div class="field">
+              <label class="field__label" for="f-name">Your name</label>
+              <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required="" aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-business">Business name</label>
+              <input class="field__input" id="f-business" name="business" type="text" autocomplete="organization" required="" aria-describedby="f-business-err">
+              <p class="field__error" id="f-business-err"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-phone">WhatsApp number</label>
+              <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 000 0000" required="" aria-describedby="f-phone-hint f-phone-err">
+              <p class="field__hint" id="f-phone-hint" hidden="" data-phone-hint="">Add your WhatsApp number so we can reach you.</p>
+              <p class="field__error" id="f-phone-err"></p>
+            </div>
+            <fieldset class="field field--choices" aria-describedby="f-need-err">
+              <legend class="field__label">What would help most?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="need" value="website"><span>Website</span></label>
+                <label class="choice"><input type="radio" name="need" value="assistant"><span>Assistant</span></label>
+                <label class="choice"><input type="radio" name="need" value="both"><span>Both</span></label>
+                <label class="choice"><input type="radio" name="need" value="unsure"><span>Not sure yet</span></label>
+              </div>
+              <p class="field__error" id="f-need-err"></p>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="f-more">Anything else? <span class="field__optional">Optional</span></label>
+              <textarea class="field__input field__input--area" id="f-more" name="more" rows="3"></textarea>
+            </div>
+            <button class="btn btn--primary audit__submit" type="submit">Book my audit</button>
+          </form>
+
+          <div class="audit__done" hidden="" data-audit-done="" tabindex="-1">
+            <p class="audit__thanks" data-audit-thanks="">Thanks.</p>
+            <p class="audit__next">WhatsApp is opening with your details typed in. Tap send, and we’ll set up your audit, in person or on a call.</p>
+            <a class="btn btn--primary audit__wa" href="https://wa.me/27639954919" target="_blank" rel="noopener" data-audit-wa="">Open WhatsApp</a>
+            <p class="audit__concept">Nothing is sent until you tap send in WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <!-- Lockup: logo, slogan, then the tagline from the brief -->
+      <div class="footer__lockup">
+        <a class="brand" href="#top" aria-label="Penstone, back to top">
+          <svg class="brand__mark" viewBox="52.4 28.5 46 104.75" aria-hidden="true">
+            <defs>
+              <linearGradient id="pm-foot" gradientUnits="userSpaceOnUse" x1="0" y1="30.5" x2="0" y2="81">
+                <stop offset="0" stop-color="#5cbbe6"></stop><stop offset="0.45" stop-color="#4398d0"></stop><stop offset="1" stop-color="#2a6cb2"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M75.4 30.5 L94.9 81 Q86.8 76 75.4 71.5 Q64 76 55.9 81 Z" fill="url(#pm-foot)"></path>
+            <rect x="74" y="44.5" width="2.8" height="21.3" rx="1.4" fill="#061a3c"></rect>
+            <circle cx="75.4" cy="110.3" r="19.9" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+            <circle cx="75.4" cy="110.3" r="12.1" fill="none" stroke="#a0a6b5" stroke-width="2.1"></circle>
+            <circle cx="75.4" cy="110.3" r="4.3" fill="#a0a6b5"></circle>
+          </svg>
+          <span class="brand__word">Penstone</span>
+        </a>
+        <p class="footer__slogan" data-write="">Written to last.</p>
+        <p class="footer__line">AI automation for South African business.</p>
+      </div>
+      <div class="footer__end footer__end--contact">
+        <!-- Contact: email only (WhatsApp is already all over the page). hello@ is Cloudflare
+             Email Routing, forwarded to the Penstone inbox (also in privacy.html and Contact). -->
+        <address class="footer__contact">
+          <a class="link" href="mailto:hello@penstone.co.za">
+            <svg class="footer__icon footer__icon--mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
+            <span>hello@penstone.co.za</span>
+          </a>
+        </address>
+        <div class="footer__legal">
+          <a class="link footer__privacy" href="privacy.html">Privacy</a>
+          <p class="footer__copy">© 2026 Penstone</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Penny, floating bottom right. Her chat is live (js/penny.js talks to /api/penny); opening,
+       closing and her tip bubbles are in js/main.js. Hidden until the script shows her. -->
+  <div class="penny-float is-hero" data-penny-float="">
+    <div class="penny-bubble" hidden="" data-penny-bubble="">
+      <p class="penny-bubble__text"><span data-penny-bubble-text=""></span> <a class="penny-bubble__link" href="#contact" hidden="" data-penny-bubble-link="">Book it</a></p>
+      <button type="button" class="penny-bubble__close" aria-label="Hide Penny’s tips" data-penny-bubble-close="">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9"></path></svg>
+      </button>
+    </div>
+
+    <div class="penny" id="penny" role="dialog" aria-label="Penny, Penstone’s assistant" hidden="" data-penny="">
+      <img class="penny__mascot" src="assets/penny/penny-mascot.svg" alt="" width="200" height="260">
+      <div class="penny__head">
+        <span class="penny__who"><b>Penny</b><small data-penny-status="">Online now</small></span>
+        <button type="button" class="penny__close" aria-label="Close Penny" data-penny-close="">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9"></path></svg>
+        </button>
+      </div>
+      <div class="penny__log" data-penny-log="">
+        <div class="penny__row" data-penny-greet="">
+          <span class="penny-face penny-face--msg" aria-hidden="true"><img src="assets/penny/penny-avatar-small.svg" alt="" width="28" height="28"><img class="penny-face__typing" src="assets/penny/penny-avatar-typing.svg" alt="" width="28" height="28"></span>
+          <p class="penny__msg"><span class="penny__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="penny__text">Hi, I’m Penny, Penstone’s assistant. Businesses we work with get their own, set up just for them. Ask me anything about websites, bookings or the free audit.</span></p>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-penny-said=""></p>
+      <div class="penny__chips" data-penny-chips="">
+        <button type="button" class="penny__chip">What does the audit cover?</button>
+        <button type="button" class="penny__chip">Do you work with salons?</button>
+        <button type="button" class="penny__chip">How long does it take?</button>
+      </div>
+      <form class="penny__form" data-penny-form="">
+        <label class="sr-only" for="penny-input">Message Penny</label>
+        <input class="penny__input" id="penny-input" type="text" maxlength="1200" autocomplete="off" placeholder="Ask Penny a question" enterkeyhint="send">
+        <button class="penny__send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"></path></svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="penny-launch" aria-label="Ask Penny, our assistant" aria-expanded="false" aria-controls="penny" data-penny-launch="">
+      <span class="penny-face penny-face--live" aria-hidden="true"><picture><source srcset="assets/penny/penny-avatar.svg" media="(prefers-reduced-motion: reduce)"><img src="assets/penny/penny-avatar-idle.svg" alt="" width="44" height="44"></picture><img class="penny-face__typing" src="assets/penny/penny-avatar-typing.svg" alt="" width="44" height="44"><span class="penny-dot"></span></span>
+      <span class="penny-launch__text" aria-hidden="true"><b>Ask Penny</b><small data-penny-status="">Online now</small></span>
+    </button>
+    <p class="sr-only" aria-live="polite" data-penny-live=""></p>
+  </div>
+
+
+
+</body></html>
