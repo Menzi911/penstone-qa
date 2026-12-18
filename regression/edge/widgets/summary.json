@@ -1,1 +1,1 @@
-{"reportName":"Penstone regression (edge)","testRuns":[],"statistic":{"failed":13,"broken":0,"skipped":1,"passed":96,"unknown":0,"total":110},"time":{"start":1797490863758,"stop":1797491036657,"duration":172899,"minDuration":1349,"maxDuration":46818,"sumDuration":435331}}
+{"reportName":"Penstone regression (edge)","testRuns":[],"statistic":{"failed":13,"broken":0,"skipped":1,"passed":96,"unknown":0,"total":110},"time":{"start":1797575002422,"stop":1797575188313,"duration":185891,"minDuration":1319,"maxDuration":41874,"sumDuration":468783}}
