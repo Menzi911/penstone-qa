@@ -1,1 +1,1 @@
-{"name":"Penstone regression (edge)","stats":{"failed":14,"broken":0,"skipped":1,"passed":95,"unknown":0,"total":110},"status":"failed","duration":122225,"createdAt":1798009461025,"plugin":"Allure2","meta":{"reportId":"0b3dd070-f6b3-4709-84e1-491bbb1978a4","singleFile":false}}
+{"name":"Penstone regression (edge)","stats":{"failed":25,"broken":2,"skipped":1,"passed":82,"unknown":0,"total":110},"status":"failed","duration":177737,"createdAt":1798184164767,"plugin":"Allure2","meta":{"reportId":"45a5beab-b156-4326-b6fb-ebc535be9009","singleFile":false}}
